@@ -8,7 +8,7 @@ export const enquirySchema = z.object({
   phone: z
     .string()
     .trim()
-    .regex(/^[+()\d\s-]{8,18}$/, "Enter a valid phone number"),
+    .regex(/^[+()\d\s-]{8,18}$/, "Enter a valid WhatsApp number"),
   email: z.string().trim().email("Enter a valid email address").max(160),
   location: z.string().trim().min(2, "Tell us where the experience will take place").max(160),
   date: z.string().trim().min(1, "Pick your preferred date"),

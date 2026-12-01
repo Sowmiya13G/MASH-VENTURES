@@ -9,6 +9,7 @@ export default defineConfig([
     ".next/**",
     ".open-next/**",
     ".wrangler/**",
+    ".agents/**",
     "node_modules/**",
     "out/**",
     "build/**",

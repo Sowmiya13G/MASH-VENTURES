@@ -6,9 +6,9 @@ import { availableCharacters } from "@/data/characters";
 import { breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Robotic Characters for Events, Malls & Brands",
+  title: "Robotic Fleet | 001 (Bumblebee), 002 (Titan), 003 (Colossus)",
   description:
-    "Meet Bumblebee, Titan and Colossus, MASH VENTURES' larger-than-life robotic characters for malls, launches, corporate events and celebrations across India.",
+    "Explore MASH VENTURES' robotic fleet including 001 (Bumblebee), 002 (Titan) and 003 (Colossus) for malls, launches and live events across India.",
   path: "/characters",
   keywords: ["robotic characters India", "robot characters for events", "robot mascot hire"],
 });
@@ -16,15 +16,16 @@ export const metadata: Metadata = buildMetadata({
 export default function CharactersPage() {
   return (
     <>
-      <header className="bg-charcoal pt-36">
+      <header className="bg-charcoal pt-28 sm:pt-36">
         <div className={container}>
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-mash-red">The Characters</p>
-          <h1 className="max-w-4xl text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
-            Meet Our Robotic Characters
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-mash-red font-tech">
+            ROBOTIC UNIT DATABASE
+          </p>
+          <h1 className="max-w-4xl text-3xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl break-words">
+            Meet the Fleet
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-chrome/80">
-            Each MASH VENTURES character has its own presence, personality and purpose. Choose the one that fits your
-            venue, audience and brand.
+          <p className="mt-4 max-w-xl text-sm sm:text-lg leading-relaxed text-chrome/80">
+            Rotate any operational unit in 360° and deploy the character built for your mission.
           </p>
         </div>
       </header>
@@ -36,7 +37,7 @@ export default function CharactersPage() {
             { name: "Characters", path: "/characters" },
           ]),
           itemListJsonLd(
-            "Robotic characters",
+            "Robotic fleet",
             availableCharacters.map((c) => ({ name: c.name, path: `/characters/${c.slug}` })),
           ),
         ]}

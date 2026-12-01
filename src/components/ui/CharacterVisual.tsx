@@ -20,18 +20,19 @@ export default function CharacterVisual({
   imageOnly?: boolean;
 }) {
   const [viewMode, setViewMode] = useState<"3d" | "photo">(default3D && !imageOnly ? "3d" : "photo");
+  const photoSrc = character.imagePath ?? `/characters/${character.slug}.png`;
 
   if (character.hasImage) {
     if (imageOnly) {
       return (
         <div className="relative h-full w-full flex items-center justify-center bg-gunmetal overflow-hidden">
           <Image
-            src={`/characters/${character.slug}.png`}
-            alt={`${character.name} robotic character by MASH VENTURES`}
+            src={photoSrc}
+            alt={`${character.name} robotic unit by MASH VENTURES`}
             fill
             sizes={sizes}
             priority={priority}
-            className="object-cover object-center transition duration-500 group-hover:scale-105"
+            className="object-cover object-top transition duration-500 group-hover:scale-105"
           />
         </div>
       );
@@ -52,7 +53,7 @@ export default function CharacterVisual({
             }`}
           >
             <Box size={11} />
-            <span>3D Model</span>
+            <span>3D View</span>
           </button>
           <button
             type="button"
@@ -65,25 +66,22 @@ export default function CharacterVisual({
               viewMode === "photo" ? "bg-white text-black shadow-sm" : "text-chrome/70 hover:text-white"
             }`}
           >
-            <Box size={11} className="hidden" />
             <ImageIcon size={11} />
-            <span>Photo</span>
+            <span>Render</span>
           </button>
         </div>
 
-        {/* 3D Model Mode */}
         {viewMode === "3d" ? (
           <RobotCharacterWrapper slug={character.slug} />
         ) : (
-          /* Photo Render Mode */
           <div className="relative h-full w-full flex items-center justify-center bg-gunmetal overflow-hidden">
             <Image
-              src={`/characters/${character.slug}.png`}
-              alt={`${character.name} robotic character by MASH VENTURES`}
+              src={photoSrc}
+              alt={`${character.name} robotic unit by MASH VENTURES`}
               fill
               sizes={sizes}
               priority={priority}
-              className="object-cover object-center transition duration-500 group-hover:scale-105"
+              className="object-cover object-top transition duration-500 group-hover:scale-105"
             />
           </div>
         )}
@@ -95,44 +93,19 @@ export default function CharacterVisual({
   return (
     <div
       role="img"
-      aria-label={soon ? "More robotic characters coming soon" : `${character.name} robotic character silhouette`}
+      aria-label={soon ? `${character.name} — in development` : `${character.name} robotic unit silhouette`}
       className="absolute inset-0 flex items-end justify-center bg-gradient-to-b from-gunmetal via-charcoal to-charcoal"
     >
       <div className="absolute inset-0 bg-grid opacity-60" />
-      <div className="animate-pulse-glow absolute left-1/2 top-1/3 h-56 w-56 -translate-x-1/2 rounded-full bg-mash-red/40 blur-3xl" />
-      {soon ? (
-        <p className="relative mb-24 text-center text-xs font-semibold uppercase tracking-[0.4em] text-chrome/60 font-tech">
-          New
-          <br />
-          characters
-          <br />
-          loading
+      <div className="animate-pulse-glow absolute left-1/2 top-1/3 h-48 w-48 -translate-x-1/2 rounded-full bg-mash-red/30 blur-3xl" />
+      <div className="relative mb-20 flex flex-col items-center gap-3 text-center px-4">
+        <span className="rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.3em] text-chrome/70 font-tech">
+          UNIT {character.unitId}
+        </span>
+        <p className="text-xs font-semibold uppercase tracking-[0.35em] text-chrome/60 font-tech">
+          {soon ? "In Development" : "Standby"}
         </p>
-      ) : (
-        <svg viewBox="0 0 200 300" className="relative h-[88%] w-auto" aria-hidden="true">
-          <defs>
-            <linearGradient id={`m-${character.slug}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#e9edf2" />
-              <stop offset="0.5" stopColor="#8b94a1" />
-              <stop offset="1" stopColor="#2a2e35" />
-            </linearGradient>
-          </defs>
-          <rect x="72" y="14" width="56" height="52" rx="10" fill={`url(#m-${character.slug})`} />
-          <rect x="82" y="30" width="36" height="9" rx="4" fill="#c90010" />
-          <rect x="90" y="66" width="20" height="14" fill="#555c68" />
-          <path d="M40 90 L160 90 L172 150 L28 150 Z" fill={`url(#m-${character.slug})`} />
-          <rect x="84" y="106" width="32" height="24" rx="4" fill="#c90010" opacity="0.9" />
-          <rect x="14" y="88" width="38" height="30" rx="8" fill="#555c68" />
-          <rect x="148" y="88" width="38" height="30" rx="8" fill="#555c68" />
-          <rect x="20" y="118" width="22" height="86" rx="8" fill={`url(#m-${character.slug})`} />
-          <rect x="158" y="118" width="22" height="86" rx="8" fill={`url(#m-${character.slug})`} />
-          <rect x="62" y="150" width="76" height="46" rx="6" fill="#3a3f48" />
-          <rect x="64" y="196" width="30" height="92" rx="8" fill={`url(#m-${character.slug})`} />
-          <rect x="106" y="196" width="30" height="92" rx="8" fill={`url(#m-${character.slug})`} />
-          <rect x="58" y="282" width="40" height="14" rx="5" fill="#c90010" />
-          <rect x="102" y="282" width="40" height="14" rx="5" fill="#c90010" />
-        </svg>
-      )}
+      </div>
     </div>
   );
 }

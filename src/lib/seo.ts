@@ -84,7 +84,6 @@ export function organizationJsonLd() {
     name: SITE.name,
     legalName: "MASH VENTURES",
     url: SITE.url,
-    // Google Rich Snippets strictly requires high-res PNG/JPG logo with min 112x112px
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/mash-logo-transparent.png"),
@@ -94,14 +93,15 @@ export function organizationJsonLd() {
     image: absoluteUrl("/mash-ventures-banner.jpg"),
     slogan: `${SITE.taglinePrimary} ${SITE.taglineSecondary}`,
     description: SITE.description,
-    email: SITE.email,
-    ...(SITE.phone ? { telephone: SITE.phone } : {}),
     address: {
       "@type": "PostalAddress",
+      streetAddress: "No. 2/147, Gangai Amman Kovil Street, J J Nagar, Alathur",
       addressCountry: "IN",
       addressRegion: SITE.region,
       addressLocality: SITE.city,
+      postalCode: SITE.postalCode,
     },
+    hasMap: SITE.mapsUrl,
     areaServed: [
       { "@type": "Country", name: "India" },
       { "@type": "AdministrativeArea", name: "Tamil Nadu" },
@@ -121,8 +121,7 @@ export function organizationJsonLd() {
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        email: SITE.email,
-        ...(SITE.phone ? { telephone: SITE.phone } : {}),
+        url: `${SITE.url}/contact`,
         areaServed: "IN",
         availableLanguage: ["English", "Tamil", "Hindi"],
       },

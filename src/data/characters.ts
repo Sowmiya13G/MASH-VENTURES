@@ -1,87 +1,90 @@
 export type Character = {
   slug: string;
+  unitId: string;
   name: string;
+  displayName: string;
   role: string;
   summary: string;
   description: string[];
   idealFor: string[];
   highlights: string[];
   available: boolean;
-  /** Set to true after adding /public/characters/<slug>.webp */
+  /** Enables interactive 3D showcase + render fallback */
   hasImage: boolean;
+  imagePath?: string;
   seoTitle: string;
   seoDescription: string;
 };
 
-/*
- * NOTE ON NAMES: Bumblebee, Optimus Prime and Hulkbuster are trademarked by their owners.
- * Until you hold commercial licences, the public site uses original names and describes
- * the characters as "inspired by" futuristic robotics. Change names here when licensed.
- */
 export const characters: Character[] = [
   {
     slug: "striker",
-    name: "Bumblebee",
-    role: "The bold, energetic crowd favourite",
-    summary: "A vivid, high-energy robotic character that pulls crowds in and keeps them smiling.",
+    unitId: "001",
+    name: "001 (Bumblebee)",
+    displayName: "Bumblebee",
+    role: "Energetic. Bold. Crowd magnet.",
+    summary: "High-impact yellow cybernetic unit built to draw crowds, interact live, and own every arrival.",
     description: [
-      "Bumblebee is the character people see first and remember longest. Bold yellow armour, sharp mechanical detailing and energetic movement make it a natural centre of attention in busy malls, expos, brand launches and family venues.",
-      "Built for interaction, Bumblebee greets guests, poses for memorable photographs and brings a burst of futuristic energy to promotions and celebrations.",
+      "Unit 001 (Bumblebee) pairs sculpted metallic-gold armor with electric-cyan optics and responsive movement.",
+      "Built for real-world interaction across malls, launches, brand activations, and milestone celebrations.",
     ],
-    idealFor: ["Shopping mall footfall drives", "Family and kids' events", "Birthdays and celebrations", "Retail launches and festivals"],
-    highlights: ["High-energy crowd engagement", "Iconic yellow armour design", "Meet-and-greet ready"],
+    idealFor: ["Mall footfall drives", "Brand launches", "Family & kids events", "Weddings & celebrations"],
+    highlights: ["360° interactive presence", "Metallic gold armor", "Photo & meet-and-greet ready"],
     available: true,
     hasImage: true,
-    seoTitle: "Bumblebee | Energetic Robotic Character for Malls & Events",
+    imagePath: "/robot-hero.jpg",
+    seoTitle: "001 (Bumblebee) | Operational Robotic Unit",
     seoDescription:
-      "Meet Bumblebee, MASH VENTURES' bold, high-energy robotic character for mall promotions, family events, launches and celebrations across India.",
+      "Meet 001 (Bumblebee), MASH VENTURES' operational robotic unit for mall activations, brand launches and live events across India.",
   },
   {
     slug: "titan",
-    name: "Titan",
-    role: "The powerful, commanding presence",
-    summary: "A towering, authoritative robotic character that commands every room it enters.",
+    unitId: "002",
+    name: "002 (Titan)",
+    displayName: "Titan",
+    role: "Power. Presence. Dominance.",
+    summary: "A towering, authoritative robotic unit currently preparing for field deployment.",
     description: [
-      "Titan carries a calm, commanding presence. Its imposing silhouette and polished metallic finish make it ideal for premium moments where you want people to stop, look and talk about it.",
-      "From corporate stages to product reveals, Titan gives your brand a powerful face and a story audiences remember.",
+      "Unit 002 (Titan) is engineered for corporate stages, keynotes, and flagship reveals.",
     ],
-    idealFor: ["Corporate events and conferences", "Product launches and reveals", "Exhibitions and trade shows", "Brand activations"],
-    highlights: ["Commanding stage presence", "Premium metallic design", "Strong brand-reveal moments"],
+    idealFor: ["Corporate stages", "Product reveals", "Trade expos", "Flagship activations"],
+    highlights: ["Commanding silhouette", "Brushed titanium finish", "Stage-ready scale"],
     available: false,
     hasImage: false,
-    seoTitle: "Titan | Commanding Robotic Character for Corporate Events",
-    seoDescription:
-      "Titan is MASH VENTURES' towering robotic character for product launches, corporate events, exhibitions and premium brand activations in India.",
+    seoTitle: "002 (Titan) | In Development",
+    seoDescription: "Unit 002 (Titan) by MASH VENTURES — commanding robotic presence currently in development.",
   },
   {
     slug: "colossus",
-    name: "Colossus",
-    role: "The ultimate heavy-armour spectacle",
-    summary: "A heavy-armour robotic suit built to be the biggest talking point of any venue.",
+    unitId: "003",
+    name: "003 (Colossus)",
+    displayName: "Colossus",
+    role: "Heavy armour. Maximum impact.",
+    summary: "Heavy-armour spectacle built for mega venues and large-scale brand centrepieces.",
     description: [
-      "Colossus is pure spectacle. A heavy-armour robotic design with serious visual weight, it turns any entrance, stage or atrium into a showpiece.",
-      "Perfect for large-scale launches, exhibitions and mall centrepieces, Colossus delivers the kind of visual impact that fills social feeds.",
+      "Unit 003 (Colossus) is under development for atrium takeovers and festival headline moments.",
     ],
-    idealFor: ["Large-scale product launches", "Mall atrium centrepieces", "Exhibitions and expos", "Festival and inauguration events"],
-    highlights: ["Maximum visual impact", "Social-media ready", "Built for big venues"],
+    idealFor: ["Atrium centrepieces", "Mega launches", "Exhibitions", "Festival openers"],
+    highlights: ["Heavy-armour silhouette", "High-impact scale", "Built for arenas & atriums"],
     available: false,
     hasImage: false,
-    seoTitle: "Colossus | Heavy-Armour Robotic Suit Experience",
-    seoDescription:
-      "Colossus is MASH VENTURES' heavy-armour robotic suit for large launches, mall centrepieces and exhibitions. Book a spectacle that gets people talking.",
+    seoTitle: "003 (Colossus) | In Development",
+    seoDescription: "Unit 003 (Colossus) by MASH VENTURES — heavy-armour robotic spectacle under development.",
   },
   {
     slug: "coming-soon",
-    name: "Coming Soon",
-    role: "New experiences on the way",
-    summary: "More robotic characters and themed collections are in development.",
-    description: ["A growing universe of robotic characters is on the way."],
+    unitId: "004",
+    name: "004 (Next Unit)",
+    displayName: "Next Unit",
+    role: "Future deployment in progress.",
+    summary: "More robotic units and interactive configurations are currently in engineering.",
+    description: ["Fleet expansion in progress."],
     idealFor: [],
     highlights: [],
     available: false,
     hasImage: false,
-    seoTitle: "More Characters Coming Soon",
-    seoDescription: "New robotic characters from MASH VENTURES are on the way.",
+    seoTitle: "004 (Next Unit) | Fleet Expansion",
+    seoDescription: "New robotic units from MASH VENTURES are in development.",
   },
 ];
 

@@ -2,6 +2,8 @@ import { Building2, Megaphone, PartyPopper, Sparkles, Store, Users, type LucideI
 
 export type Experience = {
   slug: string;
+  protocolCode: string;
+  protocolName: string;
   title: string;
   icon: LucideIcon;
   blurb: string;
@@ -15,92 +17,104 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     slug: "robotic-character-appearances",
+    protocolCode: "01 // PRESENCE",
+    protocolName: "PRESENCE PROTOCOL",
     title: "Robotic Character Appearances",
     icon: Sparkles,
-    blurb: "Make a powerful first impression with larger-than-life robotic characters at your venue.",
+    blurb: "Make an entrance that shifts the entire atmosphere the second the unit steps in.",
     body: [
-      "A robotic character appearance puts a towering, futuristic figure at the heart of your venue. People stop, stare, smile and reach for their phones.",
-      "We tailor the character, timing and movement to your space so the moment feels intentional, not tacked on.",
+      "A towering robotic unit anchors your venue and turns passersby into an instant crowd.",
+      "Movement, timing, and staging are tuned specifically to your space.",
     ],
-    idealFor: ["Venue openings", "Festivals and fairs", "Hotel and resort events", "Campus events"],
-    seoTitle: "Robotic Character Appearances for Venues & Events in India",
+    idealFor: ["Venue openings", "Festivals & fairs", "Hotels & resorts", "Campus events"],
+    seoTitle: "01 — Presence Protocol | Robotic Character Appearances",
     seoDescription:
-      "Book larger-than-life robotic character appearances for malls, venues and events across India. Futuristic, photo-ready and unforgettable.",
+      "Deploy larger-than-life robotic character appearances for venues, launches and festivals across India.",
     keywords: ["robotic character appearance", "robot character for events", "robot mascot hire India"],
   },
   {
     slug: "meet-and-greet-experiences",
+    protocolCode: "02 // INTERACTION",
+    protocolName: "INTERACTION PROTOCOL",
     title: "Meet & Greet Experiences",
     icon: Users,
-    blurb: "Give guests the chance to interact with robotic characters, take photographs and create unforgettable memories.",
+    blurb: "Human interaction meets robotic presence—built for photos, smiles, and organic shares.",
     body: [
-      "Meet and greets turn spectators into participants. Guests can walk up, wave, pose and take home a story worth sharing.",
-      "Each session is paced to your crowd, from short walk-around moments to organised photo queues.",
+      "Guests step up, interact, and capture moments they remember long after the event.",
+      "Sessions adapt smoothly from walk-around crowd energy to structured photo queues.",
     ],
-    idealFor: ["Kids' and family events", "Mall weekends", "School and college fests", "Private parties"],
-    seoTitle: "Robot Meet & Greet Experiences | Photo Opportunities",
+    idealFor: ["Family & kids events", "Mall weekends", "College fests", "Private parties"],
+    seoTitle: "02 — Interaction Protocol | Meet & Greet Experiences",
     seoDescription:
-      "Interactive robotic character meet and greets with photo opportunities for malls, schools, families and celebrations in India.",
+      "Interactive robotic meet and greets with live audience engagement and photo opportunities across India.",
     keywords: ["robot meet and greet", "character meet and greet India", "robot photo opportunity"],
   },
   {
     slug: "brand-activations",
+    protocolCode: "03 // ACTIVATION",
+    protocolName: "BRAND ACTIVATION PROTOCOL",
     title: "Brand Activations",
     icon: Megaphone,
-    blurb: "Turn your brand into the centre of attention with character-led promotional experiences.",
+    blurb: "Attention is the currency. Give your campaign a futuristic focal point nobody walks past.",
     body: [
-      "Brand activations work when people notice them. A robotic character gives your campaign a face that cuts through noise and draws crowds to your stall, stage or storefront.",
-      "We help you bring your brand to life with branded appearances, interactive moments and shareable content.",
+      "Turn booths, storefronts, and product launches into live magnets for footfall and social reach.",
+      "Custom timing and branded moments built around your campaign goals.",
     ],
-    idealFor: ["Consumer brands", "Retail promotions", "Automotive and electronics launches", "Marketing agencies"],
-    seoTitle: "Robotic Brand Activations | Bring Your Brand to Life",
+    idealFor: ["Consumer brands", "Retail promotions", "Product launches", "Marketing agencies"],
+    seoTitle: "03 — Brand Activation Protocol | MASH VENTURES",
     seoDescription:
-      "Character-led brand activations with futuristic robots that attract crowds, create content and bring your brand to life across India.",
+      "Character-led robotic brand activations that pull crowds, boost engagement and bring campaigns to life.",
     keywords: ["brand activation robot", "experiential marketing India", "promotional robot characters"],
   },
   {
     slug: "shopping-mall-experiences",
+    protocolCode: "04 // ENGAGEMENT",
+    protocolName: "CROWD ENGAGEMENT PROTOCOL",
     title: "Shopping Mall Experiences",
     icon: Store,
-    blurb: "Attract visitors, encourage engagement and create memorable moments that make people stop, watch and participate.",
+    blurb: "Activate your atrium and transform routine mall traffic into a shared spectacle.",
     body: [
-      "Malls compete for attention and footfall. A robotic character in the atrium gives visitors a reason to come, stay longer and return.",
-      "We design appearances around your campaigns, festivals and weekends so the experience supports your retail goals.",
+      "Give shoppers a reason to pause, gather, film, and stay longer across your retail floors.",
+      "Designed for festive campaigns, weekend drives, and flagship mall promotions.",
     ],
-    idealFor: ["Mall management", "Festive and seasonal campaigns", "Weekend footfall drives", "Retail tenants"],
-    seoTitle: "Shopping Mall Robot Experiences | Boost Footfall",
+    idealFor: ["Mall activations", "Festive campaigns", "Weekend footfall", "Retail launches"],
+    seoTitle: "04 — Crowd Engagement Protocol | Shopping Mall Experiences",
     seoDescription:
-      "Robotic character experiences for shopping malls in India. Attract visitors, boost engagement and create moments people share.",
+      "Robotic experiences for shopping malls across India. Drive footfall, dwell time and shareable moments.",
     keywords: ["mall events robot", "mall activation ideas India", "robot character for mall"],
   },
   {
     slug: "corporate-experiences",
+    protocolCode: "05 // CORPORATE",
+    protocolName: "CORPORATE PROTOCOL",
     title: "Corporate Experiences",
     icon: Building2,
-    blurb: "Bring an unexpected element of entertainment to corporate celebrations, employee engagement activities and special occasions.",
+    blurb: "Upgrade annual days, keynotes, and offsites with unexpected futuristic spectacle.",
     body: [
-      "Corporate events are better with a surprise. A robotic character lifts annual days, offsites, conferences and employee engagement programmes with genuine wow factor.",
-      "We work with your team on timing, branding and flow so the appearance suits your audience.",
+      "Break the predictable corporate agenda with a high-impact robotic stage or floor reveal.",
+      "Engineered around your schedule, brand tone, and audience size.",
     ],
-    idealFor: ["Annual days", "Conferences and offsites", "Employee engagement", "Client events"],
-    seoTitle: "Corporate Event Robot Characters | Employee Engagement",
+    idealFor: ["Annual days", "Conferences & offsites", "Employee engagement", "Client events"],
+    seoTitle: "05 — Corporate Protocol | Corporate Experiences",
     seoDescription:
-      "Add wow factor to corporate events, annual days and employee engagement activities with futuristic robotic characters in India.",
+      "Futuristic robotic character deployments for corporate annual days, conferences and employee engagement.",
     keywords: ["corporate event entertainment robot", "annual day robot", "employee engagement activity India"],
   },
   {
     slug: "special-celebrations",
+    protocolCode: "06 // CELEBRATION",
+    protocolName: "CELEBRATION PROTOCOL",
     title: "Special Celebrations",
     icon: PartyPopper,
-    blurb: "Add a futuristic touch to birthdays, weddings, private celebrations and other memorable occasions.",
+    blurb: "Turn milestone birthdays, weddings, and private entrances into unforgettable cinema.",
     body: [
-      "Private occasions deserve a moment guests will talk about for years. A robotic character makes an unforgettable entrance and a brilliant photo backdrop.",
-      "From birthdays to weddings and receptions, we adapt the experience to the venue, guests and schedule.",
+      "Create a jaw-dropping grand entrance and interactive photo experience for guests of all ages.",
+      "Paced seamlessly around your celebration timeline.",
     ],
-    idealFor: ["Weddings and receptions", "Birthday parties", "Private celebrations", "Resort events"],
-    seoTitle: "Robot Characters for Weddings & Birthday Parties",
+    idealFor: ["Weddings & receptions", "Birthday milestones", "Private events", "Resort celebrations"],
+    seoTitle: "06 — Celebration Protocol | Special Celebrations",
     seoDescription:
-      "Hire futuristic robotic characters for weddings, birthdays and private celebrations in India. Memorable entrances and photo moments.",
+      "Robotic character appearances for weddings, birthdays and private celebrations across India.",
     keywords: ["robot for wedding entry", "birthday party robot character", "futuristic wedding entertainment"],
   },
 ];

@@ -7,7 +7,6 @@ import { Menu, X } from "lucide-react";
 import clsx from "clsx";
 import { NAV_LINKS, SITE } from "@/lib/site";
 import { btnPrimary } from "@/components/ui/styles";
-
 import MashLogo from "@/components/ui/MashLogo";
 
 export default function Navbar() {
@@ -15,7 +14,6 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // Solid background once the page is scrolled.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -23,12 +21,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close the mobile menu after navigating.
   useEffect(() => {
     queueMicrotask(() => setOpen(false));
   }, [pathname]);
 
-  // Close the mobile menu with the Escape key.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -40,22 +36,22 @@ export default function Navbar() {
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
-        scrolled || open ? "border-b border-white/10 bg-charcoal/90 backdrop-blur-md" : "bg-transparent",
+        scrolled || open ? "border-b border-white/10 bg-charcoal/95 backdrop-blur-md" : "bg-transparent",
       )}
     >
-      <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-8">
-        <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name} home`}>
-          <MashLogo variant="full" size="md" priority />
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
+          <MashLogo variant="full" size="sm" priority />
         </Link>
 
-        <ul className="hidden items-center gap-8 lg:flex">
+        <ul className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
                 className={clsx(
-                  "text-sm font-medium uppercase tracking-wider transition hover:text-white",
+                  "whitespace-nowrap text-xs font-semibold uppercase tracking-[0.2em] transition hover:text-white font-tech",
                   pathname === link.href ? "text-white" : "text-chrome/70",
                 )}
               >
@@ -65,43 +61,47 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href="/contact#book"
-            className="hidden md:inline-flex items-center justify-center gap-2 rounded-full bg-mash-red px-5 py-2.5 text-sm font-semibold uppercase tracking-wider text-white transition hover:bg-mash-red-dark hover:shadow-[0_0_32px_rgb(201_0_16/0.45)] active:scale-[0.98] shrink-0"
+            className="hidden lg:inline-flex items-center justify-center whitespace-nowrap rounded-full bg-mash-red px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-mash-red-dark hover:shadow-[0_0_32px_rgb(201_0_16/0.45)] active:scale-[0.98]"
           >
-            Book an Experience
+            Initiate Booking
           </Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-md border border-white/20 lg:hidden shrink-0"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 bg-black/40 text-white transition hover:border-mash-red lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/10 bg-charcoal px-5 pb-6 pt-2 lg:hidden">
+        <div id="mobile-menu" className="border-t border-white/10 bg-charcoal/98 px-4 pb-6 pt-2 backdrop-blur-lg lg:hidden sm:px-6">
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}
                   aria-current={pathname === link.href ? "page" : undefined}
-                  className="block border-b border-white/5 py-4 text-lg font-semibold uppercase tracking-wider"
+                  className={clsx(
+                    "flex min-h-11 items-center justify-between border-b border-white/5 py-3.5 text-base font-semibold uppercase tracking-wider font-tech",
+                    pathname === link.href ? "text-mash-red" : "text-white",
+                  )}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {pathname === link.href && <span className="h-1.5 w-1.5 rounded-full bg-mash-red" aria-hidden="true" />}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/contact#book" className={clsx(btnPrimary, "mt-5 w-full")}>
-            Book an Experience
+          <Link href="/contact#book" className={clsx(btnPrimary, "mt-5 w-full min-h-11 text-xs")}>
+            Initiate Booking
           </Link>
         </div>
       )}

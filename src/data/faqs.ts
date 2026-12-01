@@ -1,26 +1,26 @@
 export const faqs = [
   {
     q: "What is MASH VENTURES?",
-    a: "MASH VENTURES is an experience-based company that creates extraordinary moments with larger-than-life robotic characters, from mall appearances and meet-and-greets to brand activations and celebrations.",
+    a: "MASH VENTURES deploys larger-than-life robotic characters for malls, brand activations, corporate events and milestone celebrations across India.",
   },
   {
-    q: "Are you an event management company?",
-    a: "No. We don't organise whole events. We create character-led experiences that bring attention, excitement and engagement to your venue, campaign or celebration.",
+    q: "Do you organise complete events?",
+    a: "No. We specialise strictly in robotic character appearances and experiential entertainment—not full event management.",
   },
   {
-    q: "Where can your robotic characters appear?",
-    a: "Shopping malls, corporate venues, product launches, exhibitions, weddings, resorts, schools, colleges and private celebrations. Share your location in the enquiry and we will confirm availability and logistics.",
+    q: "Where can robotic units be deployed?",
+    a: "Malls, corporate stages, product launches, exhibitions, weddings, resorts, college fests and private venues across India.",
   },
   {
-    q: "How do I book a robotic character experience?",
-    a: "Fill in the booking form with your date, location, preferred character and requirements, or message us on WhatsApp. Our team will get back to you with availability and next steps.",
+    q: "How do I book a unit?",
+    a: "Submit a Mission Request on the booking form or message us directly on WhatsApp with your date, venue and duration.",
   },
   {
-    q: "Can the experience be customised for my brand?",
-    a: "Yes. We tailor appearance timing, interactions and branded moments to your venue, audience and objectives so the experience supports your campaign.",
+    q: "Can deployments be customised for a brand?",
+    a: "Yes. Timing, entrance choreography, interaction style and branded touchpoints are tailored to your campaign.",
   },
   {
-    q: "How early should I enquire?",
-    a: "As early as you can. Popular dates fill quickly, and earlier enquiries give us more time to plan logistics and branding with you.",
+    q: "How early should I submit a request?",
+    a: "As early as possible—peak dates fill fast and early confirmation ensures smooth logistics.",
   },
 ];

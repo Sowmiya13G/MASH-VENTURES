@@ -22,7 +22,6 @@ type FieldProps = {
   children: ReactNode;
 };
 
-/** Label + control + accessible error message. */
 function Field({ id, label, error, className, children }: FieldProps) {
   return (
     <div className={className}>
@@ -39,7 +38,6 @@ function Field({ id, label, error, className, children }: FieldProps) {
   );
 }
 
-/** aria attributes that link an invalid control to its error message. */
 const a11y = (id: string, error?: string) => ({
   "aria-invalid": error ? true : undefined,
   "aria-describedby": error ? `${id}-error` : undefined,
@@ -79,7 +77,6 @@ export default function BookingForm({
       setMinDate(new Date().toISOString().split("T")[0]);
     });
 
-    // Pre-select from query parameters such as /contact?character=titan or /contact?type=Brand%20Activations.
     const params = new URLSearchParams(window.location.search);
     const character = availableCharacters.find((c) => c.slug === params.get("character"));
     const experience = experiences.find((e) => e.title === params.get("type"));
@@ -88,7 +85,7 @@ export default function BookingForm({
   }, [setValue]);
 
   async function onSubmit(values: EnquiryInput) {
-    if (status === "sending") return; // Prevent duplicate submissions
+    if (status === "sending") return;
 
     setStatus("sending");
     setServerError("");
@@ -103,10 +100,9 @@ export default function BookingForm({
       const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
 
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || "We couldn't send your enquiry. Please try again.");
+        throw new Error(data.error || "Transmission failed. Please try again.");
       }
 
-      // Clear the form fields immediately
       reset({
         name: "",
         company: "",
@@ -123,25 +119,21 @@ export default function BookingForm({
 
       setStatus("idle");
 
-      // Show top-right toast notification via Sonner package
-      toast.success("Enquiry Sent Successfully", {
-        description: "Thank you! Your enquiry has been sent successfully. Our team will contact you soon.",
+      toast.success("Transmission Received", {
+        description: "Mission request logged. Our team will contact you shortly.",
         duration: 6000,
       });
 
-      // Optional GA4 conversion event
       (window as Window & { gtag?: (...args: unknown[]) => void }).gtag?.("event", "generate_lead", {
         event_category: "booking",
       });
     } catch (err) {
-      const errorMessage =
-        err instanceof Error ? err.message : "We couldn't send your enquiry. Please try again.";
+      const errorMessage = err instanceof Error ? err.message : "Transmission failed. Please try again.";
 
-      // Preserve entered details if submission fails
       setServerError(errorMessage);
       setStatus("error");
 
-      toast.error("Submission Failed", {
+      toast.error("Transmission Failed", {
         description: errorMessage,
         duration: 6000,
       });
@@ -153,20 +145,20 @@ export default function BookingForm({
       onSubmit={handleSubmit(onSubmit)}
       noValidate
       className="grid gap-5 sm:grid-cols-2"
-      aria-label="Booking enquiry form"
+      aria-label="Mission booking request form"
     >
-      <Field id="name" label="Customer Full Name *" error={errors.name?.message}>
+      <Field id="name" label="Contact Name *" error={errors.name?.message}>
         <input
           id="name"
           autoComplete="name"
           className={inputClass}
-          placeholder="e.g. John Doe"
+          placeholder="Your full name"
           {...a11y("name", errors.name?.message)}
           {...register("name")}
         />
       </Field>
 
-      <Field id="company" label="Company Name" error={errors.company?.message}>
+      <Field id="company" label="Organisation / Brand" error={errors.company?.message}>
         <input
           id="company"
           autoComplete="organization"
@@ -176,7 +168,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="phone" label="Phone Number *" error={errors.phone?.message}>
+      <Field id="phone" label="WhatsApp Number *" error={errors.phone?.message}>
         <input
           id="phone"
           type="tel"
@@ -189,7 +181,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="email" label="Email Address *" error={errors.email?.message}>
+      <Field id="email" label="Email Transmission *" error={errors.email?.message}>
         <input
           id="email"
           type="email"
@@ -201,7 +193,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="location" label="Event Location *" error={errors.location?.message}>
+      <Field id="location" label="Deployment Location *" error={errors.location?.message}>
         <input
           id="location"
           className={inputClass}
@@ -211,7 +203,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="date" label="Event Date *" error={errors.date?.message}>
+      <Field id="date" label="Deployment Date *" error={errors.date?.message}>
         <input
           id="date"
           type="date"
@@ -222,48 +214,48 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="experience" label="Experience Type *" error={errors.experience?.message}>
+      <Field id="experience" label="Select Mission Protocol *" error={errors.experience?.message}>
         <select
           id="experience"
           className={inputClass}
           {...a11y("experience", errors.experience?.message)}
           {...register("experience")}
         >
-          <option value="">Select an experience</option>
+          <option value="">Select a protocol</option>
           {experiences.map((e) => (
             <option key={e.slug} value={e.title}>
               {e.title}
             </option>
           ))}
-          <option value="Custom Character Experience">Custom Character Experience</option>
+          <option value="Custom Deployment">Custom Deployment</option>
         </select>
       </Field>
 
-      <Field id="character" label="Preferred Character *" error={errors.character?.message}>
+      <Field id="character" label="Select Robotic Unit *" error={errors.character?.message}>
         <select
           id="character"
           className={inputClass}
           {...a11y("character", errors.character?.message)}
           {...register("character")}
         >
-          <option value="">Select a character</option>
+          <option value="">Select a unit</option>
           {availableCharacters.map((c) => (
             <option key={c.slug} value={c.name}>
               {c.name}
             </option>
           ))}
-          <option value="Not sure yet">Not sure yet</option>
+          <option value="Custom Requirement">Custom Requirement</option>
         </select>
       </Field>
 
-      <Field id="duration" label="Event Duration *" error={errors.duration?.message} className="sm:col-span-2">
+      <Field id="duration" label="Deployment Duration *" error={errors.duration?.message} className="sm:col-span-2">
         <select
           id="duration"
           className={inputClass}
           {...a11y("duration", errors.duration?.message)}
           {...register("duration")}
         >
-          <option value="">Select a duration</option>
+          <option value="">Select duration</option>
           {DURATIONS.map((d) => (
             <option key={d} value={d}>
               {d}
@@ -274,21 +266,20 @@ export default function BookingForm({
 
       <Field
         id="requirements"
-        label="Additional Requirements"
+        label="Mission Specifications"
         error={errors.requirements?.message}
         className="sm:col-span-2"
       >
         <textarea
           id="requirements"
-          rows={4}
+          rows={3}
           className={inputClass}
-          placeholder="Tell us about your venue, audience, branding or any special requests"
+          placeholder="Venue, crowd size, or branding notes"
           {...a11y("requirements", errors.requirements?.message)}
           {...register("requirements")}
         />
       </Field>
 
-      {/* Honeypot: hidden from people and screen readers, bots fill it in. */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Leave this empty</label>
         <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
@@ -298,17 +289,17 @@ export default function BookingForm({
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`${btnPrimary} w-full disabled:opacity-60 disabled:cursor-not-allowed sm:w-auto`}
+          className={`${btnPrimary} min-h-11 w-full disabled:opacity-60 disabled:cursor-not-allowed sm:w-auto text-xs`}
         >
           {status === "sending" ? (
             <>
-              <Loader2 className="animate-spin" size={18} aria-hidden="true" />
-              <span>SENDING ENQUIRY...</span>
+              <Loader2 className="animate-spin" size={16} aria-hidden="true" />
+              <span>TRANSMITTING...</span>
             </>
           ) : (
             <>
-              <Send size={16} aria-hidden="true" />
-              <span>SEND ENQUIRY</span>
+              <Send size={15} aria-hidden="true" />
+              <span>TRANSMIT MISSION REQUEST</span>
             </>
           )}
         </button>

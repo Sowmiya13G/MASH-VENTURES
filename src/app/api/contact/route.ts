@@ -84,7 +84,7 @@ function teamEmailHtml(d: EnquiryInput, timestamp: string): string {
   const rows: [string, string][] = [
     ["Client Name", d.name],
     ["Company / Organisation", d.company || "—"],
-    ["Phone Number", d.phone],
+    ["WhatsApp Number", d.phone],
     ["Email Address", d.email],
     ["Event Location", d.location],
     ["Preferred Date", d.date],
