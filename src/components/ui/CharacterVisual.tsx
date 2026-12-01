@@ -74,14 +74,14 @@ export default function CharacterVisual({
         {viewMode === "3d" ? (
           <RobotCharacterWrapper slug={character.slug} />
         ) : (
-          <div className="relative h-full w-full flex items-center justify-center bg-gunmetal overflow-hidden">
+          <div className="relative h-full w-full flex items-center justify-center bg-[#0d0e11] overflow-hidden">
             <Image
               src={photoSrc}
               alt={`${character.name} robotic unit by MASH VENTURES`}
               fill
               sizes={sizes}
               priority={priority}
-              className="object-cover object-top transition duration-500 group-hover:scale-105"
+              className="object-cover object-center transition duration-500 group-hover:scale-105"
             />
           </div>
         )}

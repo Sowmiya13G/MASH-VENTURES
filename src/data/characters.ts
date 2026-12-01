@@ -32,7 +32,7 @@ export const characters: Character[] = [
     highlights: ["360° interactive presence", "Metallic gold armor", "Photo & meet-and-greet ready"],
     available: true,
     hasImage: true,
-    imagePath: "/robot-hero.jpg",
+    imagePath: "/hero-robot.jpg",
     seoTitle: "001 (Bumblebee) | Operational Robotic Unit",
     seoDescription:
       "Meet 001 (Bumblebee), MASH VENTURES' operational robotic unit for mall activations, brand launches and live events across India.",

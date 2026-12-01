@@ -110,21 +110,21 @@ export default function ExperiencesSection({ headingLevel = "h2" }: { headingLev
         {/* Experience Cards Grid */}
         <m.ul layout className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
           <AnimatePresence mode="popLayout">
-            {filteredExperiences.map((e, i) => {
+            {filteredExperiences.map((e) => {
               const Icon = e.icon;
               return (
                 <m.li
                   key={e.slug}
                   layout
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35, delay: i * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="h-full"
                 >
                   <div
                     onMouseMove={handleMouseMove}
-                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-charcoal/90 p-5 sm:p-6 lg:p-7 backdrop-blur-sm transition-all duration-300 hover:border-mash-red/60 hover:-translate-y-1"
+                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-charcoal/90 p-5 sm:p-6 lg:p-7 backdrop-blur-sm transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:border-mash-red/60 hover:-translate-y-1"
                   >
                     <div
                       className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"

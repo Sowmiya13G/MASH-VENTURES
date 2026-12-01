@@ -108,7 +108,7 @@ h1, h2, h3, h4, .font-display {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -117,7 +117,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--d, 0s);
 }
 
@@ -132,16 +132,6 @@ h1, h2, h3, h4, .font-display {
   animation: hud-scan 3.5s ease-in-out infinite;
 }
 
-/* Cybernetic subtle glow pulse */
-@keyframes cyber-pulse {
-  0%, 100% { box-shadow: 0 0 15px rgba(201, 0, 16, 0.2), inset 0 0 15px rgba(201, 0, 16, 0.1); }
-  50% { box-shadow: 0 0 25px rgba(201, 0, 16, 0.45), inset 0 0 20px rgba(201, 0, 16, 0.2); }
-}
-
-.animate-cyber-pulse {
-  animation: cyber-pulse 4s ease-in-out infinite;
-}
-
 /* High-tech logo metallic shimmer sweep */
 @keyframes logo-shimmer {
   0% { background-position: -200% 0; }
@@ -149,7 +139,7 @@ h1, h2, h3, h4, .font-display {
 }
 
 .animate-logo-shimmer {
-  animation: logo-shimmer 4.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation: logo-shimmer 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
 /* Respect user's motion preferences */
@@ -162,5 +152,5 @@ h1, h2, h3, h4, .font-display {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-pulse-glow, .animate-scan, .fade-up, .animate-hud-scan, .animate-cyber-pulse, .animate-logo-shimmer, .animate-float-slow { animation: none; }
+  .animate-pulse-glow, .animate-scan, .fade-up, .animate-hud-scan, .animate-logo-shimmer, .animate-float-slow { animation: none; }
 }

@@ -3,74 +3,80 @@ import type { CSSProperties } from "react";
 import { ChevronDown } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { btnGhost, btnPrimary, container } from "@/components/ui/styles";
+import HeroTransformationWrapper from "@/components/three/TransformationHero/HeroTransformationWrapper";
 
 const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-svh items-center overflow-x-clip" aria-labelledby="hero-title">
-      <div className="absolute inset-0 -z-10 bg-charcoal" aria-hidden="true">
-        <div className="bg-grid absolute inset-0" />
-        <div className="animate-pulse-glow absolute right-[-10%] top-[10%] h-[30rem] w-[30rem] rounded-full bg-mash-red/25 blur-[120px]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[26rem] w-[26rem] rounded-full bg-chrome/10 blur-[120px]" />
-        <div className="animate-scan absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-transparent via-mash-red/10 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/50 to-charcoal/30" />
+    <section
+      className="relative flex flex-col justify-between min-h-svh overflow-x-clip bg-charcoal"
+      aria-labelledby="hero-title"
+    >
+      {/* Architectural Atmosphere & Radial Studio Glows */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div className="bg-grid absolute inset-0 opacity-60" />
+        <div className="animate-pulse-glow absolute right-[4%] top-[14%] h-[34rem] w-[34rem] rounded-full bg-mash-red/20 blur-[140px]" />
+        <div className="absolute right-[14%] bottom-[12%] h-[22rem] w-[22rem] rounded-full bg-cyber-gold/10 blur-[120px]" />
+        <div className="hidden lg:block absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-charcoal via-charcoal/85 to-transparent" />
       </div>
 
-      <div className={`${container} pb-14 pt-24 sm:pb-20 sm:pt-32 lg:py-28`}>
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10">
-          <div className="lg:col-span-6">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-mash-red/35 bg-mash-red/10 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-mash-red font-tech sm:mb-5">
-              <span className="h-1.5 w-1.5 rounded-full bg-mash-red animate-pulse" aria-hidden="true" />
-              <span>SYSTEM ONLINE // ROBOTIC ENTERTAINMENT</span>
-            </div>
+      {/* Single Shared GSAP Transform Illustration Stage */}
+      <div className="relative z-10 h-[380px] sm:h-[460px] w-full lg:absolute lg:inset-0 lg:h-full">
+        <HeroTransformationWrapper />
+      </div>
 
-            <h1
-              id="hero-title"
-              style={delay(0.1)}
-              className="fade-up max-w-4xl text-3xl font-extrabold uppercase leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl font-display break-words"
-            >
-              <span className="text-chrome-gradient">Engineered</span>
-              <br />
-              <span className="text-mash-red">To Impress.</span>
-            </h1>
+      {/* Foreground Editorial Copy Overlay */}
+      <div
+        className={`${container} order-first lg:order-none relative z-20 pt-20 pb-2 sm:pt-26 sm:pb-4 lg:my-auto lg:py-28 lg:pointer-events-none`}
+      >
+        <div className="max-w-lg">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-chrome/90 backdrop-blur-md font-tech sm:mb-5">
+            <span className="h-1.5 w-1.5 rounded-full bg-mash-red animate-pulse" aria-hidden="true" />
+            <span>SYSTEM ONLINE // UNIT 001</span>
+          </div>
 
-            <p
-              style={delay(0.25)}
-              className="fade-up mt-4 text-sm font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-base lg:text-lg font-tech"
-            >
+          <h1
+            id="hero-title"
+            style={delay(0.04)}
+            className="fade-up max-w-2xl text-3xl font-extrabold uppercase leading-[0.98] tracking-tight sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-display"
+          >
+            <span className="text-chrome-gradient lg:whitespace-nowrap">Engineered</span>
+            <br />
+            <span className="text-mash-red lg:whitespace-nowrap">To Impress.</span>
+          </h1>
+
+          <div style={delay(0.12)} className="fade-up">
+            <p className="mt-3 sm:mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-base lg:text-lg font-tech">
               {SITE.headline}
             </p>
 
-            <p style={delay(0.4)} className="fade-up mt-3 max-w-lg text-sm leading-relaxed text-chrome/75 sm:text-base">
-              Deploying interactive robotic units to transform venues, activate brands, and move crowds.
+            <p className="mt-2.5 max-w-md text-xs sm:text-base leading-relaxed text-chrome/75">
+              Autonomous interactive units built to command venues, activate brands, and move crowds.
             </p>
-
-            <div style={delay(0.5)} className="fade-up mt-7 flex flex-col gap-3 sm:flex-row sm:gap-4">
-              <Link href="/characters" className={`${btnPrimary} min-h-11 w-full sm:w-auto text-center text-xs`}>
-                Explore the Fleet
-              </Link>
-              <Link href="/contact#book" className={`${btnGhost} min-h-11 w-full sm:w-auto text-center text-xs`}>
-                Initiate Booking
-              </Link>
-            </div>
           </div>
-          {/* 
+
           <div
-            style={delay(0.2)}
-            className="fade-up flex w-full justify-center lg:col-span-6 lg:justify-end"
+            style={delay(0.18)}
+            className="fade-up pointer-events-auto mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:gap-4"
           >
-            <HeroTransformationWrapper />
-          </div> */}
+            <Link href="/characters" className={`${btnPrimary} min-h-11 w-full sm:w-auto text-center text-xs`}>
+              Explore the Fleet
+            </Link>
+            <Link href="/contact#book" className={`${btnGhost} min-h-11 w-full sm:w-auto text-center text-xs`}>
+              Initiate Booking
+            </Link>
+          </div>
         </div>
       </div>
 
       <a
         href="#characters"
         aria-label="Scroll to fleet"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-chrome/60 transition hover:text-white sm:block"
+        className="pointer-events-auto absolute bottom-8 left-8 hidden z-20 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-chrome/55 transition hover:text-white lg:inline-flex font-tech"
       >
-        <ChevronDown size={26} className="animate-bounce" aria-hidden="true" />
+        <ChevronDown size={16} className="animate-bounce text-mash-red" aria-hidden="true" />
+        <span>Scroll to Fleet</span>
       </a>
     </section>
   );
