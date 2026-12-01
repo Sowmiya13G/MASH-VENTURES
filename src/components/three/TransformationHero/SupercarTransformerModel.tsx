@@ -66,7 +66,7 @@ export function SupercarTransformerModel({ progressRef, overclock = false }: Sup
   const cabinRoof = useRef<THREE.Group>(null);
   const spineGroup = useRef<THREE.Group>(null);
 
-  const animProgress = useRef(progressRef.current ?? 0);
+  const animProgress = useRef(0);
 
   const materials = useMemo(() => {
     const muscleYellowMat = new THREE.MeshPhysicalMaterial({
@@ -103,6 +103,7 @@ export function SupercarTransformerModel({ progressRef, overclock = false }: Sup
       roughness: 0.1,
       toneMapped: false,
     });
+    electricBlueGlowMat.userData = { pulseOptic: true };
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: "#090d12",
       metalness: 0.25,
@@ -272,12 +273,16 @@ export function SupercarTransformerModel({ progressRef, overclock = false }: Sup
     }
 
     const pulse = (overclock ? 3.8 : 2.3) + Math.sin(t * 3.0) * 0.4;
-    materials.electricBlueGlowMat.emissiveIntensity = damp(
-      materials.electricBlueGlowMat.emissiveIntensity,
-      pulse,
-      8.0,
-      delta,
-    );
+    if (rootGroup.current) {
+      rootGroup.current.traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh) {
+          const mat = (obj as THREE.Mesh).material;
+          if (mat instanceof THREE.MeshStandardMaterial && mat.userData?.pulseOptic) {
+            mat.emissiveIntensity = damp(mat.emissiveIntensity, pulse, 8.0, delta);
+          }
+        }
+      });
+    }
   });
 
   const {

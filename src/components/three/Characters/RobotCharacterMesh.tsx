@@ -228,6 +228,7 @@ export function RobotCharacterMesh({ slug, overclock = false }: RobotCharacterMe
       roughness: 0.1,
       toneMapped: false,
     });
+    opticMat.userData = { pulseOptic: true };
     const glassMat = new THREE.MeshPhysicalMaterial({
       color: "#090d12",
       metalness: 0.25,
@@ -296,12 +297,16 @@ export function RobotCharacterMesh({ slug, overclock = false }: RobotCharacterMe
     }
 
     const targetIntensity = (overclock ? 4.2 : 2.5) + Math.sin(t * 3.0) * 0.45;
-    resources.materials.opticMat.emissiveIntensity = damp(
-      resources.materials.opticMat.emissiveIntensity,
-      targetIntensity,
-      8.0,
-      delta,
-    );
+    if (rootRef.current) {
+      rootRef.current.traverse((obj) => {
+        if ((obj as THREE.Mesh).isMesh) {
+          const mat = (obj as THREE.Mesh).material;
+          if (mat instanceof THREE.MeshStandardMaterial && mat.userData?.pulseOptic) {
+            mat.emissiveIntensity = damp(mat.emissiveIntensity, targetIntensity, 8.0, delta);
+          }
+        }
+      });
+    }
   });
 
   const { primaryMat, carbonMat, titaniumMat, copperMat, opticMat, glassMat, tireMat, caliperMat } = resources.materials;
