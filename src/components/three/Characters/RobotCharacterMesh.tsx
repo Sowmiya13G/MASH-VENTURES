@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
+import { BumblebeeDetailedModel } from "../BumblebeeDetailedModel";
 
 interface RobotCharacterMeshProps {
   slug: string;
@@ -155,6 +156,13 @@ function WheelAssembly({
 }
 
 export function RobotCharacterMesh({ slug, overclock = false }: RobotCharacterMeshProps) {
+  if (slug === "striker") {
+    return <BumblebeeDetailedModel targetHeight={3.25} floorY={-1.82} overclock={overclock} />;
+  }
+  return <ProceduralRobotMesh slug={slug} overclock={overclock} />;
+}
+
+function ProceduralRobotMesh({ slug, overclock = false }: RobotCharacterMeshProps) {
   const rootRef = useRef<THREE.Group>(null);
   const headRef = useRef<THREE.Group>(null);
   const leftArmRef = useRef<THREE.Group>(null);

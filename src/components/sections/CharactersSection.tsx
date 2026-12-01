@@ -35,7 +35,7 @@ export default function CharactersSection({ asPage = false }: { asPage?: boolean
                   }`}
                 >
                   <div className="relative aspect-[3/4] overflow-hidden">
-                    <CharacterVisual character={c} default3D={asPage && c.available} imageOnly={false} priority={c.available} />
+                    <CharacterVisual character={c} default3D={c.available} imageOnly={false} priority={c.available} />
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-gunmetal to-transparent" />
                   </div>
 

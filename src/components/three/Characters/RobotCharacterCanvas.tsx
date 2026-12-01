@@ -67,6 +67,7 @@ export default function RobotCharacterCanvas({ slug }: RobotCharacterCanvasProps
 
             return () => {
               scene.traverse((obj) => {
+                if ((obj as THREE.SkinnedMesh).isSkinnedMesh) return;
                 if ((obj as THREE.Mesh).isMesh) {
                   const m = obj as THREE.Mesh;
                   m.geometry?.dispose();
@@ -79,14 +80,14 @@ export default function RobotCharacterCanvas({ slug }: RobotCharacterCanvasProps
             };
           }}
         >
-          <PerspectiveCamera makeDefault position={[1.15, 0.3, 6.2]} fov={42} />
+          <PerspectiveCamera makeDefault position={[0.9, 0.45, 5.2]} fov={39} />
           <OrbitControls
             ref={controlsRef}
-            target={[0, -0.1, 0]}
+            target={[0, -0.05, 0]}
             enablePan={false}
             enableZoom={true}
-            minDistance={3.2}
-            maxDistance={8.5}
+            minDistance={3.0}
+            maxDistance={7.8}
             minPolarAngle={Math.PI / 5}
             maxPolarAngle={Math.PI / 1.95}
             autoRotate={autoRotate}
@@ -95,8 +96,8 @@ export default function RobotCharacterCanvas({ slug }: RobotCharacterCanvasProps
             enableDamping={true}
           />
 
-          {/* Procedural Studio IBL Reflections for Metallic Clearcoat */}
-          <Environment resolution={128}>
+          {/* Procedural Studio IBL Reflections baked once for metallic clearcoat */}
+          <Environment resolution={64} frames={1}>
             <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 5, 4]} scale={[8, 3, 1]} target={[0, 0, 0]} />
             <Lightformer form="rect" intensity={2.6} color="#c90010" position={[-5, 2, -2]} scale={[5, 6, 1]} target={[0, 0, 0]} />
             <Lightformer form="rect" intensity={2.0} color="#00e5ff" position={[5, 1, -2]} scale={[5, 5, 1]} target={[0, 0, 0]} />
