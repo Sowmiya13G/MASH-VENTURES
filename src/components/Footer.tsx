@@ -62,7 +62,7 @@ export default function Footer() {
           <div className="md:col-span-5">
             <MashLogo variant="full" size="sm" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-chrome/55">
-              Full-size robot characters for malls, brands and events across India.
+              8 ft robot characters for malls, brands and events across India.
             </p>
             <ul className="mt-6 space-y-1">
               <li>

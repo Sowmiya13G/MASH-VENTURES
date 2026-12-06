@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   ...buildMetadata({
     title: "Robot Characters for Events in India | MASH VENTURES",
     description:
-      "Hire a full-size robot character for corporate events, mall activations, brand launches and weddings. Based near Chennai, booking across India.",
+      "Hire an 8 ft robot character for corporate events, mall activations, brand launches and weddings. Based near Chennai, booking across India.",
     path: "/",
   }),
   title: { absolute: "Robot Characters for Events in India | MASH VENTURES" },

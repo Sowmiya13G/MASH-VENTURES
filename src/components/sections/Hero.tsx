@@ -31,7 +31,7 @@ export default function Hero() {
       <div className={`${container} pb-10 pt-36 sm:pb-14 lg:pb-16`}>
         {/* Plain-language line for search engines and first-time visitors */}
         <p style={d(0.05)} className="line-rise mb-5 font-mono text-xs uppercase tracking-[0.2em] text-mash-red">
-          Robot characters for events in India
+          8 ft robot characters for events in India
         </p>
         <h1
           id="hero-title"

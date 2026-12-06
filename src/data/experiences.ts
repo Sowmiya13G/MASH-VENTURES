@@ -25,14 +25,14 @@ export const experiences: Experience[] = [
     icon: Building2,
     blurb: "Stage entries for annual days, keynotes and offsites.",
     body: [
-      "Open your annual day, awards night or conference with a full-size robot walking on stage. A trained performer is inside the suit, and our crew handles the entry, timing and safety.",
+      "Open your annual day, awards night or conference with an 8 ft robot walking on stage. A trained performer is inside the suit, and our crew handles the entry, timing and safety.",
       "After the stage moment, the robot walks the floor so every team can get photos. We plan the appearance around your agenda, venue and audience size.",
       "Bookings start at 4 hours. Send your date, city and venue on WhatsApp and we reply with availability.",
     ],
     idealFor: ["Annual days", "Conferences & offsites", "Employee engagement", "Client events", "Awards nights", "Office launches"],
     seoTitle: "Corporate Event Entertainment: Robot Stage Entry",
     seoDescription:
-      "Book a full-size robot for your corporate annual day, conference or offsite. Stage entry, floor walkaround and team photos, from 4 hours, across India.",
+      "Book an 8 ft robot for your corporate annual day, conference or offsite. Stage entry, floor walkaround and team photos, from 4 hours, across India.",
     keywords: [
       "corporate event entertainment India",
       "corporate event robot",
@@ -46,6 +46,10 @@ export const experiences: Experience[] = [
       {
         q: "Can the robot make a stage entry at our annual day?",
         a: "Yes. Stage entries are the most booked corporate format. The robot walks on at your cue, holds the moment for photos, then walks the floor.",
+      },
+      {
+        q: "How tall is the robot?",
+        a: "Bumblebee stands 8 ft tall. Share your venue's ceiling and doorway heights when you book, and we'll plan the entry around them.",
       },
       {
         q: "What is the minimum booking?",

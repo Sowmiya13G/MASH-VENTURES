@@ -22,18 +22,18 @@ export const characters: Character[] = [
     name: "001 (Bumblebee)",
     displayName: "Bumblebee",
     role: "Our flagship walkaround robot.",
-    summary: "A full-size yellow cybernetic robot character that walks your floor, greets guests and poses for photos.",
+    summary: "An 8 ft yellow robot character that walks your floor, greets guests and poses for photos.",
     description: [
       "Bumblebee arrives in full metallic yellow armour with glowing optics and moves through the crowd with a trained performer inside.",
       "Booked for malls, launches, corporate stages and weddings.",
     ],
     idealFor: ["Mall footfall drives", "Brand launches", "Family & kids events", "Weddings & celebrations"],
-    highlights: ["Walkaround and stage entry", "Photo and meet-and-greet sessions", "Branded moments on request"],
+    highlights: ["8 ft tall", "Walkaround and stage entry", "Photo and meet-and-greet sessions", "Branded moments on request"],
     available: true,
     hasImage: true,
-    seoTitle: "Bumblebee Robot for Events in India | Unit 001",
+    seoTitle: "8 ft Bumblebee Robot for Events in India",
     seoDescription:
-      "Book Bumblebee, a full-size walkaround robot with a trained performer inside, for malls, launches, corporate stages and weddings across India.",
+      "Book Bumblebee, an 8 ft walkaround robot with a trained performer inside, for malls, launches, corporate stages and weddings across India.",
   },
   {
     slug: "optimus-prime",

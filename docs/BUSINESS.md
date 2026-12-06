@@ -22,6 +22,7 @@ Book a robot: WhatsApp first (fastest), the site form second.
 - Base: Alathur, Kanchipuram, Tamil Nadu. Map: https://maps.app.goo.gl/RxDvB7U3QJWpY2fT6
 - Serves: across India.
 - Contact on the site: WhatsApp, email (mashventuresindia@gmail.com), LinkedIn, Instagram. **No phone number on the site.**
+- Unit 001 (Bumblebee) is 8 ft tall (confirmed by owner 2026-12-06).
 - Fleet naming: `001 (name)`, `002 (name)`, ... Unit 001 is live; 002 Optimus Prime, 003 Megatron and 004 Hulkbuster are in development (names set by the owner 2026-12-06; only Bumblebee licence confirmed).
 - Tagline: "Engineered to Impress."
 - Brand colours: void black `#0a0a0c`, carbon `#111317`, MASH red `#c90010`, chrome; gold `#f59e0b` and cyan as small accents.
