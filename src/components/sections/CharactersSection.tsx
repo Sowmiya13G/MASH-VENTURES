@@ -4,6 +4,10 @@ import { characters } from "@/data/characters";
 import { container } from "@/components/ui/styles";
 import UnitIllustration from "@/components/ui/UnitIllustration";
 import FleetCardModel from "@/components/sections/FleetCardModel";
+import { countWord } from "@/lib/words";
+
+const live = characters.filter((c) => c.available).length;
+const building = characters.length - live;
 
 /**
  * @param asPage Set on /characters, where the page already has its own <h1> and intro.
@@ -21,7 +25,7 @@ export default function CharactersSection({ asPage = false }: { asPage?: boolean
           <>
             <p className="eyebrow">The fleet</p>
             <h2 data-reveal="lines" id="fleet-title" className="h-display mt-4 text-3xl sm:text-5xl">
-              One unit live. Three in the workshop.
+              {countWord(live)} live. {countWord(building)} in the workshop.
             </h2>
           </>
         )}
@@ -33,9 +37,9 @@ export default function CharactersSection({ asPage = false }: { asPage?: boolean
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#08090b]">
                   <UnitIllustration
                     unitId={c.unitId}
-                    note={c.hasImage ? "LIVE IN 3D" : "IN DESIGN"}
+                    note={c.hasImage ? "LIVE IN 3D" : c.available ? "LIVE" : "IN DESIGN"}
                     figure={!c.hasImage}
-                    label={c.hasImage ? `Unit ${c.unitId} turning in 3D` : `Concept drawing of unit ${c.unitId}, in development`}
+                    label={c.hasImage ? `Unit ${c.unitId} turning in 3D` : `Drawing of unit ${c.unitId}${c.available ? "" : ", in development"}`}
                     className={`p-4 transition-colors duration-500 ${c.available ? "group-hover:text-white" : "opacity-80"}`}
                   />
                   {c.hasImage && <FleetCardModel />}

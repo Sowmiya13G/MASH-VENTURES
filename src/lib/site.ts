@@ -23,7 +23,8 @@ export const SITE = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "mashventuresindia@gmail.com",
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP ?? "919003490627").replace(/\D/g, ""),
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN ?? "https://www.linkedin.com/in/mash-ventures-529792446",
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "https://www.instagram.com/mashventuresindia",
+  // Fixed here on purpose: an old NEXT_PUBLIC_INSTAGRAM value in Cloudflare was overriding it.
+  instagram: "https://www.instagram.com/mashventuresindia",
   mapsUrl: "https://maps.app.goo.gl/RxDvB7U3QJWpY2fT6",
   address:
     "No. 2/147, Gangai Amman Kovil Street, near Indian Petrol Bunk, J J Nagar, Alathur, Kanchipuram, Tamil Nadu 603110",

@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Check, Loader2, Send } from "lucide-react";
+import { ChevronDown, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { DURATIONS, enquirySchema, type EnquiryInput } from "@/lib/enquiry";
 import { availableCharacters } from "@/data/characters";
@@ -44,47 +44,44 @@ const a11y = (id: string, error?: string) => ({
   "aria-describedby": error ? `${id}-error` : undefined,
 });
 
-type Option = { value: string; label: string; hint?: string };
-
-type ChoiceGroupProps = {
+type SelectFieldProps = {
   id: keyof EnquiryInput;
   label: string;
-  options: Option[];
+  placeholder: string;
+  options: { value: string; label: string }[];
   error?: string;
   registration: UseFormRegisterReturn;
+  className?: string;
 };
 
-// Tap-to-pick chips instead of dropdowns: every option is visible, one tap selects.
-function ChoiceGroup({ id, label, options, error, registration }: ChoiceGroupProps) {
+// Native dropdown in the same box as the text fields, with our own chevron.
+function SelectField({ id, label, placeholder, options, error, registration, className }: SelectFieldProps) {
   return (
-    <fieldset
-      className="sm:col-span-2"
-      aria-invalid={error ? true : undefined}
-      aria-describedby={error ? `${id}-error` : undefined}
-    >
-      <legend className={labelClass}>{label}</legend>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {options.map((o) => (
-          <label key={o.value} className="relative cursor-pointer">
-            <input type="radio" value={o.value} className="peer sr-only" {...registration} />
-            <span
-              className={`flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-[background-color,border-color,color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
-                error ? "border-mash-red/60" : "border-white/15"
-              } text-chrome/75 hover:border-white/40 hover:text-white peer-checked:border-mash-red peer-checked:bg-mash-red peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white [&>svg]:hidden peer-checked:[&>svg]:block`}
-            >
-              <Check size={14} aria-hidden="true" />
+    <Field id={id} label={label} error={error} className={className}>
+      <div className="relative">
+        <select
+          id={id}
+          className={`${inputClass} cursor-pointer appearance-none pr-11 invalid:text-chrome/40 [&>option]:bg-[#141519] [&>option]:text-white`}
+          required
+          {...a11y(id, error)}
+          {...registration}
+        >
+          <option value="" disabled>
+            {placeholder}
+          </option>
+          {options.map((o) => (
+            <option key={o.value} value={o.value}>
               {o.label}
-              {o.hint && <span className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">{o.hint}</span>}
-            </span>
-          </label>
-        ))}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          size={18}
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 top-1/2 mt-1 -translate-y-1/2 text-chrome/50"
+        />
       </div>
-      {error && (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-sm text-mash-red">
-          {error}
-        </p>
-      )}
-    </fieldset>
+    </Field>
   );
 }
 
@@ -259,9 +256,10 @@ export default function BookingForm({
         />
       </Field>
 
-      <ChoiceGroup
+      <SelectField
         id="experience"
         label="Service *"
+        placeholder="Choose a service"
         error={errors.experience?.message}
         registration={register("experience")}
         options={[
@@ -270,23 +268,26 @@ export default function BookingForm({
         ]}
       />
 
-      <ChoiceGroup
+      <SelectField
         id="character"
         label="Robot *"
+        placeholder="Choose a robot"
         error={errors.character?.message}
         registration={register("character")}
         options={[
-          ...availableCharacters.map((c) => ({ value: c.name, label: c.name, hint: "Live" })),
+          ...availableCharacters.map((c) => ({ value: c.name, label: c.name })),
           { value: "Custom Requirement", label: "Not sure yet" },
         ]}
       />
 
-      <ChoiceGroup
+      <SelectField
         id="duration"
         label="How long * (4 hours minimum)"
+        placeholder="Choose a duration"
         error={errors.duration?.message}
         registration={register("duration")}
         options={DURATIONS.map((d) => ({ value: d, label: d }))}
+        className="sm:col-span-2"
       />
 
       <Field

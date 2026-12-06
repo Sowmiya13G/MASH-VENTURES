@@ -1,4 +1,4 @@
-import { Building2, Megaphone, PartyPopper, Sparkles, Store, Users, type LucideIcon } from "lucide-react";
+import { Building2, GraduationCap, Megaphone, PartyPopper, Sparkles, Store, Users, type LucideIcon } from "lucide-react";
 
 export type Experience = {
   slug: string;
@@ -67,6 +67,30 @@ export const experiences: Experience[] = [
         q: "Who is inside the robot?",
         a: "A trained performer from our team, supported by crew who manage movement and set-up on the day.",
       },
+    ],
+  },
+  {
+    slug: "college-fests-and-tech-symposiums",
+    protocolCode: "02 // CAMPUS",
+    protocolName: "CAMPUS PROTOCOL",
+    title: "College Fests & Tech Symposiums",
+    icon: GraduationCap,
+    blurb: "Opening acts for culturals, tech fests and symposiums.",
+    body: [
+      "Open your cultural, tech fest or symposium with an 8 ft robot walking on stage. Students get photos and the moment travels across every class group.",
+      "We fit the entry into your inauguration, keynote or prize distribution, then the robot walks the campus for photos.",
+      "Bookings start at 4 hours. Send the fest dates, college and city on WhatsApp and we reply with availability.",
+    ],
+    idealFor: ["College culturals", "Tech fests", "Symposiums", "Inaugurations", "Department events"],
+    seoTitle: "Robot for College Fests & Tech Symposiums in India",
+    seoDescription:
+      "Book an 8 ft robot for college culturals, tech fests and symposiums. Stage entry and campus photos, from 4 hours, across India.",
+    keywords: [
+      "robot for college fest",
+      "tech fest robot",
+      "symposium chief guest entry",
+      "college cultural event ideas",
+      "robot for tech symposium India",
     ],
   },
   {

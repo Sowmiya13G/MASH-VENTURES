@@ -24,7 +24,7 @@ const building = characters.length - live;
 const facts = [
   { k: "Base", v: "Alathur, Kanchipuram, Tamil Nadu", href: SITE.mapsUrl },
   { k: "We travel", v: "Across India" },
-  { k: "Fleet", v: `${live} unit live, ${building} in the workshop`, href: "/characters" },
+  { k: "Fleet", v: `${live} live, ${building} in the workshop`, href: "/characters" },
   { k: "Fastest contact", v: "WhatsApp", href: whatsappLink() },
 ];
 

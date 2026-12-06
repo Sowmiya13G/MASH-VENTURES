@@ -7,6 +7,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import { container } from "@/components/ui/styles";
 import { breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 import { experiences } from "@/data/experiences";
+import { countWord } from "@/lib/words";
 
 export const metadata: Metadata = buildMetadata({
   title: "Robot Hire Services for Events in India",
@@ -26,7 +27,7 @@ export default function ExperiencesPage() {
           </p>
           <div className="mt-4 grid gap-6 lg:grid-cols-[1.4fr_0.6fr] lg:items-end">
             <h1 id="services-title" data-reveal="lines" className="h-display text-[clamp(2.8rem,7.5vw,6.5rem)] leading-[0.92]">
-              Six ways to book a robot.
+              {countWord(experiences.length)} ways to book a robot.
             </h1>
             <p className="max-w-sm text-base leading-relaxed text-chrome/70 sm:text-lg">
               Pick the closest fit. We shape the appearance around your venue.
