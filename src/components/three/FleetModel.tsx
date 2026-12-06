@@ -33,7 +33,7 @@ export function FleetModel({ url, targetHeight = 3.6, floorY = -1.8 }: FleetMode
       mesh.material = Array.isArray(mesh.material) ? list.map((m) => m.clone()) : list[0].clone();
       (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((m) => {
         const std = m as THREE.MeshStandardMaterial;
-        if ("envMapIntensity" in std) std.envMapIntensity = 1.4;
+        if ("envMapIntensity" in std) std.envMapIntensity = 2.2;
         mats.add(m);
       });
     });
@@ -65,5 +65,6 @@ export function FleetModel({ url, targetHeight = 3.6, floorY = -1.8 }: FleetMode
 export const MODEL_URLS: Record<string, string> = {
   "optimus-prime": "/models/optimus-prime.glb",
   megatron: "/models/megatron.glb",
-  hulkbuster: "/models/hulkbuster.glb",
+  // Renamed when the model changed: /models/* is cached as immutable for a year.
+  hulkbuster: "/models/hulkbuster-rigged.glb",
 };

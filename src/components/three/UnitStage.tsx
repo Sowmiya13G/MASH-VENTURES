@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Lightformer, OrbitControls } from "@react-three/drei";
+import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
+import { StudioLights } from "./StudioLights";
 import { BumblebeeDetailedModel } from "./BumblebeeDetailedModel";
 
 type StageProps = {
@@ -91,7 +92,7 @@ export default function UnitStage({ assemblyRef, yawRef, interactive, autoRotate
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         onCreated={({ gl, scene }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.2;
+          gl.toneMappingExposure = 1.05;
 
           return () => {
             scene.traverse((obj) => {
@@ -109,16 +110,7 @@ export default function UnitStage({ assemblyRef, yawRef, interactive, autoRotate
         }}
         style={{ touchAction: interactive ? "none" : "pan-y", pointerEvents: interactive ? "auto" : "none" }}
       >
-        <Environment resolution={64} frames={1}>
-          <Lightformer form="rect" intensity={2.3} color="#ffffff" position={[0, 5, 3]} scale={[10, 3, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" intensity={2.6} color="#c90010" position={[-5, 1, -2]} scale={[5, 6, 1]} target={[0, 0, 0]} />
-          <Lightformer form="rect" intensity={1.9} color="#00e5ff" position={[5, 1, -1]} scale={[5, 5, 1]} target={[0, 0, 0]} />
-          <Lightformer form="ring" intensity={1.4} color="#f59e0b" position={[0, 4, -4]} scale={4} target={[0, 0, 0]} />
-        </Environment>
-        <ambientLight intensity={0.9} />
-        <directionalLight position={[4, 7, 5]} intensity={2.6} color="#ffffff" />
-        <directionalLight position={[-5, 3, -4]} intensity={2.4} color="#c90010" />
-        <directionalLight position={[4, -2, -3]} intensity={1.8} color="#00e5ff" />
+        <StudioLights />
 
         <Turntable yawRef={yawRef}>
           <BumblebeeDetailedModel

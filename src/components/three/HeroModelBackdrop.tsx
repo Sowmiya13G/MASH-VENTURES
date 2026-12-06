@@ -2,8 +2,9 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
+import { ContactShadows } from "@react-three/drei";
 import * as THREE from "three";
+import { StudioLights } from "./StudioLights";
 import { BumblebeeDetailedModel } from "./BumblebeeDetailedModel";
 import { FleetModel, MODEL_URLS } from "./FleetModel";
 
@@ -82,17 +83,10 @@ export default function HeroModelBackdrop({
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
           onCreated={({ gl }) => {
             gl.toneMapping = THREE.ACESFilmicToneMapping;
-            gl.toneMappingExposure = 1.15;
+            gl.toneMappingExposure = 1.05;
           }}
         >
-          <Environment resolution={64} frames={1}>
-            <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 6, 4]} scale={[10, 3, 1]} target={[0, 0, 0]} />
-            <Lightformer form="rect" intensity={2.6} color="#c90010" position={[-6, 2, -2]} scale={[6, 6, 1]} target={[0, 0, 0]} />
-            <Lightformer form="rect" intensity={1.6} color="#00e5ff" position={[6, 1, -2]} scale={[6, 5, 1]} target={[0, 0, 0]} />
-          </Environment>
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[4, 7, 5]} intensity={2.4} />
-          <directionalLight position={[-6, 3, -4]} intensity={2.2} color="#c90010" />
+          <StudioLights />
 
           <Suspense fallback={null}>
             <Turntable spin={spin}>
