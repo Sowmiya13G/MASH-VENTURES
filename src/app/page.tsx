@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
+import UnitShowcase from "@/components/sections/UnitShowcase";
+import ServicesSection from "@/components/sections/ServicesSection";
+import ProcessSection from "@/components/sections/ProcessSection";
 import CharactersSection from "@/components/sections/CharactersSection";
-import ExperiencesSection from "@/components/sections/ExperiencesSection";
-import WhereWeCreate from "@/components/sections/WhereWeCreate";
-import WhyMash from "@/components/sections/WhyMash";
 import FaqSection from "@/components/sections/FaqSection";
-import TaglineBand from "@/components/sections/TaglineBand";
 import BookingSection from "@/components/sections/BookingSection";
 import JsonLd from "@/components/ui/JsonLd";
 import { buildMetadata, faqJsonLd, itemListJsonLd } from "@/lib/seo";
@@ -26,12 +25,11 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <UnitShowcase />
+      <ServicesSection />
+      <ProcessSection />
       <CharactersSection />
-      <ExperiencesSection />
-      <WhereWeCreate />
-      <WhyMash />
       <FaqSection />
-      <TaglineBand />
       <BookingSection />
       <JsonLd
         data={[

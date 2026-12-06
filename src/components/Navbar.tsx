@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, m } from "framer-motion";
 import clsx from "clsx";
-import { NAV_LINKS, SITE } from "@/lib/site";
+import { NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
 import { btnPrimary } from "@/components/ui/styles";
+import { WhatsAppGlyph } from "@/components/ui/BrandIcons";
 import MashLogo from "@/components/ui/MashLogo";
 
 export default function Navbar() {
@@ -30,17 +31,25 @@ export default function Navbar() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    root.dataset.menu = "open"; // lets floating buttons step aside
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      root.style.overflow = prev;
+      delete root.dataset.menu;
+    };
   }, [open]);
 
   return (
     <header
       className={clsx(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-        scrolled || open ? "border-b border-white/10 bg-charcoal/90 backdrop-blur-xl" : "bg-transparent",
+        open ? "bg-transparent" : scrolled ? "border-b border-white/10 bg-charcoal/90 backdrop-blur-xl" : "bg-transparent",
       )}
     >
-      <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <nav aria-label="Main navigation" className="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label={`${SITE.name} home`}>
           <MashLogo variant="full" size="sm" priority />
         </Link>
@@ -78,17 +87,31 @@ export default function Navbar() {
             href="/contact#book"
             className="hidden lg:inline-flex items-center justify-center whitespace-nowrap rounded-full bg-mash-red px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-[background-color,transform] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-mash-red-dark active:scale-[0.98]"
           >
-            Initiate Booking
+            Book a robot
           </Link>
           <button
             type="button"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-white/20 bg-black/40 text-white transition-colors duration-200 hover:border-mash-red lg:hidden"
+            className="group relative grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 bg-black/30 backdrop-blur-md transition-colors duration-300 hover:border-white/40 lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {/* two rules that cross into an X */}
+            <span aria-hidden="true" className="relative block h-3 w-[18px]">
+              <span
+                className={clsx(
+                  "absolute left-0 block h-[1.5px] w-full rounded-full bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  open ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0",
+                )}
+              />
+              <span
+                className={clsx(
+                  "absolute left-0 block h-[1.5px] rounded-full bg-white transition-[transform,width] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  open ? "top-1/2 w-full -translate-y-1/2 -rotate-45" : "bottom-0 w-2/3 group-hover:w-full",
+                )}
+              />
+            </span>
           </button>
         </div>
       </nav>
@@ -97,32 +120,69 @@ export default function Navbar() {
         {open && (
           <m.div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-white/10 bg-charcoal/98 px-4 pb-6 pt-2 backdrop-blur-xl lg:hidden sm:px-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.25, delay: 0.1 } }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 flex flex-col bg-[#0a0a0c] px-4 pb-8 pt-24 sm:px-6 lg:hidden"
           >
-            <ul className="flex flex-col">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={pathname === link.href ? "page" : undefined}
-                    className={clsx(
-                      "flex min-h-11 items-center justify-between border-b border-white/5 py-3.5 text-base font-semibold uppercase tracking-wider font-tech",
-                      pathname === link.href ? "text-mash-red" : "text-white",
-                    )}
-                  >
-                    <span>{link.label}</span>
-                    {pathname === link.href && <span className="h-1.5 w-1.5 rounded-full bg-mash-red" aria-hidden="true" />}
-                  </Link>
-                </li>
-              ))}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.03)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.03)_1px,transparent_1px)] bg-[size:28px_28px]"
+            />
+            <ul className="relative flex flex-1 flex-col justify-center">
+              {NAV_LINKS.map((link, i) => {
+                const active = pathname === link.href;
+                return (
+                  <li key={link.href} className="overflow-hidden border-b border-white/10">
+                    <m.div
+                      initial={{ y: "110%" }}
+                      animate={{ y: 0 }}
+                      exit={{ y: "-110%" }}
+                      transition={{ duration: 0.6, delay: 0.05 + i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <Link
+                        href={link.href}
+                        aria-current={active ? "page" : undefined}
+                        className="group flex items-baseline gap-4 py-4"
+                      >
+                        <span className={clsx("w-7 font-mono text-xs", active ? "text-mash-red" : "text-chrome/40")}>
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span
+                          className={clsx(
+                            "h-display text-[clamp(2.4rem,11vw,4rem)] leading-none transition-colors duration-300",
+                            active ? "text-mash-red" : "text-white group-hover:text-mash-red",
+                          )}
+                        >
+                          {link.label}
+                        </span>
+                      </Link>
+                    </m.div>
+                  </li>
+                );
+              })}
             </ul>
-            <Link href="/contact#book" className={`${btnPrimary} min-h-11 mt-5 w-full text-center text-xs`}>
-              Initiate Booking
-            </Link>
+            <m.div
+              className="relative mt-8 grid gap-3 sm:grid-cols-2"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Link href="/contact#book" className={`${btnPrimary} w-full`}>
+                Book a robot
+              </Link>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-white/20 px-6 text-sm font-semibold text-white"
+              >
+                <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" /> WhatsApp
+                <ArrowUpRight size={14} aria-hidden="true" className="text-chrome/50" />
+              </a>
+            </m.div>
           </m.div>
         )}
       </AnimatePresence>

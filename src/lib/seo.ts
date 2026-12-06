@@ -31,7 +31,8 @@ export function buildMetadata({ title, description, path, image, keywords, noind
 
   return {
     metadataBase: new URL(SITE.url),
-    title: fullTitle,
+    // absolute: the brand is already appended here, so skip the layout's "%s | brand" template
+    title: { absolute: fullTitle },
     description,
     keywords: keywords ? [...keywords, ...DEFAULT_KEYWORDS] : DEFAULT_KEYWORDS,
     alternates: {

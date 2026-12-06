@@ -10,9 +10,10 @@ import { availableCharacters } from "@/data/characters";
 import { experiences } from "@/data/experiences";
 import { btnPrimary } from "@/components/ui/styles";
 
+// Drafting-sheet fields: a single rule that turns red and thickens on focus.
 const inputClass =
-  "w-full rounded-lg border border-white/15 bg-black/40 px-3.5 sm:px-4 py-3 sm:py-3.5 text-base text-white placeholder:text-chrome/40 transition focus:border-mash-red focus:outline-none aria-[invalid=true]:border-mash-red [&>option]:bg-zinc-900 [&>option]:text-white";
-const labelClass = "mb-1.5 sm:mb-2 block text-xs font-semibold uppercase tracking-widest text-chrome/70 font-tech";
+  "w-full resize-none border-0 border-b border-white/15 bg-transparent px-0 py-3 text-base text-white [color-scheme:dark] placeholder:text-chrome/30 transition-[border-color,box-shadow] duration-300 hover:border-white/35 focus:border-mash-red focus:shadow-[0_1px_0_0_#c90010] focus:outline-none aria-[invalid=true]:border-mash-red [&>option]:bg-zinc-900 [&>option]:text-white";
+const labelClass = "block font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/50";
 
 type FieldProps = {
   id: keyof EnquiryInput;
@@ -30,7 +31,7 @@ function Field({ id, label, error, className, children }: FieldProps) {
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-mash-red font-tech">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-sm text-mash-red">
           {error}
         </p>
       )}
@@ -144,10 +145,10 @@ export default function BookingForm({
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="grid gap-5 sm:grid-cols-2"
-      aria-label="Mission booking request form"
+      className="grid gap-x-8 gap-y-7 sm:grid-cols-2"
+      aria-label="Booking request form"
     >
-      <Field id="name" label="Contact Name *" error={errors.name?.message}>
+      <Field id="name" label="Your name *" error={errors.name?.message}>
         <input
           id="name"
           autoComplete="name"
@@ -158,7 +159,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="company" label="Organisation / Brand" error={errors.company?.message}>
+      <Field id="company" label="Company or brand" error={errors.company?.message}>
         <input
           id="company"
           autoComplete="organization"
@@ -168,7 +169,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="phone" label="WhatsApp Number *" error={errors.phone?.message}>
+      <Field id="phone" label="WhatsApp number *" error={errors.phone?.message}>
         <input
           id="phone"
           type="tel"
@@ -181,7 +182,7 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="email" label="Email Transmission *" error={errors.email?.message}>
+      <Field id="email" label="Email *" error={errors.email?.message}>
         <input
           id="email"
           type="email"
@@ -193,17 +194,17 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="location" label="Deployment Location *" error={errors.location?.message}>
+      <Field id="location" label="Event location *" error={errors.location?.message}>
         <input
           id="location"
           className={inputClass}
-          placeholder="Venue and City"
+          placeholder="Venue and city"
           {...a11y("location", errors.location?.message)}
           {...register("location")}
         />
       </Field>
 
-      <Field id="date" label="Deployment Date *" error={errors.date?.message}>
+      <Field id="date" label="Event date *" error={errors.date?.message}>
         <input
           id="date"
           type="date"
@@ -214,48 +215,48 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="experience" label="Select Mission Protocol *" error={errors.experience?.message}>
+      <Field id="experience" label="Service *" error={errors.experience?.message}>
         <select
           id="experience"
           className={inputClass}
           {...a11y("experience", errors.experience?.message)}
           {...register("experience")}
         >
-          <option value="">Select a protocol</option>
+          <option value="">Choose a service</option>
           {experiences.map((e) => (
             <option key={e.slug} value={e.title}>
               {e.title}
             </option>
           ))}
-          <option value="Custom Deployment">Custom Deployment</option>
+          <option value="Custom Deployment">Something else</option>
         </select>
       </Field>
 
-      <Field id="character" label="Select Robotic Unit *" error={errors.character?.message}>
+      <Field id="character" label="Robot *" error={errors.character?.message}>
         <select
           id="character"
           className={inputClass}
           {...a11y("character", errors.character?.message)}
           {...register("character")}
         >
-          <option value="">Select a unit</option>
+          <option value="">Choose a robot</option>
           {availableCharacters.map((c) => (
             <option key={c.slug} value={c.name}>
               {c.name}
             </option>
           ))}
-          <option value="Custom Requirement">Custom Requirement</option>
+          <option value="Custom Requirement">Not sure yet</option>
         </select>
       </Field>
 
-      <Field id="duration" label="Deployment Duration *" error={errors.duration?.message} className="sm:col-span-2">
+      <Field id="duration" label="How long *" error={errors.duration?.message} className="sm:col-span-2">
         <select
           id="duration"
           className={inputClass}
           {...a11y("duration", errors.duration?.message)}
           {...register("duration")}
         >
-          <option value="">Select duration</option>
+          <option value="">Choose a duration</option>
           {DURATIONS.map((d) => (
             <option key={d} value={d}>
               {d}
@@ -266,7 +267,7 @@ export default function BookingForm({
 
       <Field
         id="requirements"
-        label="Mission Specifications"
+        label="Anything else"
         error={errors.requirements?.message}
         className="sm:col-span-2"
       >
@@ -274,7 +275,7 @@ export default function BookingForm({
           id="requirements"
           rows={3}
           className={inputClass}
-          placeholder="Venue, crowd size, or branding notes"
+          placeholder="Crowd size, timings, branding"
           {...a11y("requirements", errors.requirements?.message)}
           {...register("requirements")}
         />
@@ -285,27 +286,28 @@ export default function BookingForm({
         <input id="website" tabIndex={-1} autoComplete="off" {...register("website")} />
       </div>
 
-      <div className="sm:col-span-2">
+      <div className="flex flex-col gap-4 pt-2 sm:col-span-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <p className="order-2 text-xs text-chrome/45 sm:order-1">We reply within a working day.</p>
         <button
           type="submit"
           disabled={status === "sending"}
-          className={`${btnPrimary} min-h-11 w-full disabled:opacity-60 disabled:cursor-not-allowed sm:w-auto text-xs`}
+          className={`${btnPrimary} order-1 w-full disabled:cursor-not-allowed disabled:opacity-60 sm:order-2 sm:w-auto`}
         >
           {status === "sending" ? (
             <>
               <Loader2 className="animate-spin" size={16} aria-hidden="true" />
-              <span>TRANSMITTING...</span>
+              <span>Sending…</span>
             </>
           ) : (
             <>
               <Send size={15} aria-hidden="true" />
-              <span>TRANSMIT MISSION REQUEST</span>
+              <span>Send booking request</span>
             </>
           )}
         </button>
 
         {status === "error" && (
-          <p role="alert" className="mt-4 text-sm text-mash-red font-tech">
+          <p role="alert" className="order-3 text-sm text-mash-red sm:basis-full">
             {serverError}{" "}
             {whatsappHref && (
               <a href={whatsappHref} className="underline hover:text-white" target="_blank" rel="noopener noreferrer">

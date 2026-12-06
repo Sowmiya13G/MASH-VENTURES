@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -18,6 +18,8 @@ export interface BumblebeeDetailedModelProps {
   overclock?: boolean;
   /** Optional interactive pointer head tracking */
   trackPointer?: boolean;
+  /** Optional scroll-linked activation progress (0 = combat ready/standby crouch, 1 = full erect power-up) */
+  deployRef?: RefObject<number>;
 }
 
 export function BumblebeeDetailedModel({
@@ -25,6 +27,7 @@ export function BumblebeeDetailedModel({
   floorY = -1.6,
   overclock = false,
   trackPointer = true,
+  deployRef,
 }: BumblebeeDetailedModelProps) {
   const { scene } = useGLTF("/models/bumblebee.glb");
   const rootRef = useRef<THREE.Group>(null);
@@ -77,12 +80,14 @@ export function BumblebeeDetailedModel({
 
   // Cache key Mixamo bones cleanly once per normalized scene
   const bonesRef = useRef<{
+    hips?: THREE.Bone;
     spine?: THREE.Bone;
     head?: THREE.Bone;
     leftArm?: THREE.Bone;
     rightArm?: THREE.Bone;
   }>({});
   const restRotRef = useRef<Map<string, THREE.Euler>>(new Map());
+  const deployCurrentRef = useRef(1);
 
   useEffect(() => {
     const bones: typeof bonesRef.current = {};
@@ -92,7 +97,8 @@ export function BumblebeeDetailedModel({
       if ((obj as THREE.Bone).isBone) {
         const b = obj as THREE.Bone;
         rest.set(b.name, b.rotation.clone());
-        if (b.name.includes("Spine2") || b.name.includes("Spine1")) bones.spine = b;
+        if (b.name.includes("Hips")) bones.hips = b;
+        else if (b.name.includes("Spine2") || b.name.includes("Spine1")) bones.spine = b;
         else if (b.name.includes("Head_06") || b.name.endsWith("Head")) bones.head = b;
         else if (b.name.includes("LeftArm")) bones.leftArm = b;
         else if (b.name.includes("RightArm")) bones.rightArm = b;
@@ -110,14 +116,19 @@ export function BumblebeeDetailedModel({
   useFrame((state, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
     const t = state.clock.getElapsedTime();
-    const { head, spine, leftArm, rightArm } = bonesRef.current;
+    const { spine, head, leftArm, rightArm } = bonesRef.current;
     const rest = restRotRef.current;
+
+    const targetDeploy = deployRef ? 1 - THREE.MathUtils.clamp(deployRef.current ?? 0, 0, 1) : 1;
+    deployCurrentRef.current = damp(deployCurrentRef.current, targetDeploy, 6.5, delta);
+    const d = deployCurrentRef.current;
+    const standbyBend = 1 - d;
 
     if (head && trackPointer) {
       const base = rest.get(head.name);
       if (base) {
         const targetYaw = base.y + state.pointer.x * 0.34;
-        const targetPitch = base.x - state.pointer.y * 0.2;
+        const targetPitch = base.x + standbyBend * 0.25 - state.pointer.y * 0.2;
         head.rotation.y = damp(head.rotation.y, targetYaw, 6.0, delta);
         head.rotation.x = damp(head.rotation.x, targetPitch, 6.0, delta);
       }
@@ -126,7 +137,7 @@ export function BumblebeeDetailedModel({
     if (spine) {
       const base = rest.get(spine.name);
       if (base) {
-        spine.rotation.x = base.x + Math.sin(t * 1.6) * 0.02;
+        spine.rotation.x = base.x + standbyBend * 0.18 + Math.sin(t * 1.6) * 0.02;
       }
     }
 
@@ -134,12 +145,13 @@ export function BumblebeeDetailedModel({
       const baseL = rest.get(leftArm.name);
       const baseR = rest.get(rightArm.name);
       const sway = Math.sin(t * 1.4) * 0.025;
-      if (baseL) leftArm.rotation.z = baseL.z + sway;
-      if (baseR) rightArm.rotation.z = baseR.z - sway;
+      if (baseL) leftArm.rotation.z = baseL.z + standbyBend * 0.22 + sway;
+      if (baseR) rightArm.rotation.z = baseR.z - standbyBend * 0.22 - sway;
     }
 
     if (chestLightRef.current) {
-      const targetIntensity = (overclock ? 5.2 : 1.8) + Math.sin(t * 3.0) * 0.45;
+      const basePower = overclock ? 5.2 : 1.6 + d * 1.4;
+      const targetIntensity = basePower + Math.sin(t * 3.0) * 0.45;
       chestLightRef.current.intensity = damp(chestLightRef.current.intensity, targetIntensity, 8.0, delta);
     }
   });
@@ -147,13 +159,13 @@ export function BumblebeeDetailedModel({
   return (
     <group ref={rootRef} position={[centerOffset.x, floorY + centerOffset.y, centerOffset.z]}>
       <primitive object={clonedScene} scale={normScale} />
-      {/* Subtle optics / chest core accent light that flares when Optics Boost is toggled */}
+      {/* Subtle optics / chest core accent light that flares when deployed or boosted */}
       <pointLight
         ref={chestLightRef}
         position={[0, targetHeight * 0.68, 0.65]}
         color={overclock ? "#00e5ff" : "#f59e0b"}
-        distance={3.2}
-        intensity={overclock ? 5.0 : 1.8}
+        distance={3.4}
+        intensity={overclock ? 5.0 : 2.0}
       />
     </group>
   );

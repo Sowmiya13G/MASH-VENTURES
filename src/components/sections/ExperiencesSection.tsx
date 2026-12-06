@@ -137,11 +137,8 @@ export default function ExperiencesSection({ headingLevel = "h2" }: { headingLev
 
                     <div>
                       <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-3.5">
-                        <span className="font-tech text-xs font-bold tracking-widest text-chrome/60 group-hover:text-mash-red transition-colors">
-                          {e.protocolCode}
-                        </span>
-                        <span className="rounded-md border border-cyber-gold/25 bg-cyber-gold/10 px-2 py-0.5 text-[10px] font-bold tracking-widest text-cyber-gold font-tech">
-                          {e.protocolName}
+                        <span className="font-mono text-xs tracking-widest text-chrome/60 transition-colors group-hover:text-mash-red">
+                          {e.protocolCode.slice(0, 2)}
                         </span>
                       </div>
 

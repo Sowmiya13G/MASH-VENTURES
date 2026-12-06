@@ -1,93 +1,146 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/ui/JsonLd";
-import WhyMash from "@/components/sections/WhyMash";
-import TaglineBand from "@/components/sections/TaglineBand";
-import { btnPrimary, container } from "@/components/ui/styles";
+import CharactersSection from "@/components/sections/CharactersSection";
+import { WhatsAppGlyph } from "@/components/ui/BrandIcons";
+import { btnGhost, btnPrimary, container } from "@/components/ui/styles";
+import { characters } from "@/data/characters";
+import { SITE, whatsappLink } from "@/lib/site";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "About MASH VENTURES | Robotic Entertainment Studio",
   description:
-    "MASH VENTURES engineers larger-than-life robotic character experiences for malls, brand activations, corporate events and celebrations across India.",
+    "MASH VENTURES puts full-size robot characters on venue floors across India: malls, brand activations, corporate events and celebrations.",
   path: "/about",
 });
+
+const live = characters.filter((c) => c.available).length;
+const building = characters.length - live;
+
+// Confirmed facts only (see docs/BUSINESS.md).
+const facts = [
+  { k: "Base", v: "Alathur, Kanchipuram, Tamil Nadu", href: SITE.mapsUrl },
+  { k: "We travel", v: "Across India" },
+  { k: "Fleet", v: `${live} unit live, ${building} in the workshop`, href: "/characters" },
+  { k: "Fastest contact", v: "WhatsApp", href: whatsappLink() },
+];
+
+const split = [
+  { k: "We bring", v: "The robot, the trained performer inside it, and the crew that moves and sets it up." },
+  { k: "You keep", v: "Your event, your stage and your plan. We fit the robot into it, from entry to photos." },
+];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-charcoal pb-16 pt-28 sm:pb-24 sm:pt-36 overflow-x-clip">
-        <div className={container}>
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-mash-red font-tech">
-                ORIGIN // MASH VENTURES
-              </p>
-              <h1 className="max-w-4xl text-3xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl break-words">
-                We Engineer Experiences.
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-chrome/80 sm:text-lg">
-                Larger-than-life robotic units deployed into real-world spaces to spark instant surprise, crowds, and human connection.
-              </p>
-
-              <p className="mt-8 border-l-4 border-mash-red pl-4 text-base sm:text-xl font-semibold">
-                We don&apos;t organise events. We engineer extraordinary experiences.
-              </p>
-
-              <Link href="/contact#book" className={`${btnPrimary} mt-8 min-h-11 text-xs`}>
-                Initiate Booking
-              </Link>
-            </div>
-
-            <div className="mx-auto w-full max-w-sm">
-              <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-gunmetal/70 shadow-2xl">
-                <div className="relative aspect-[4/4.3] w-full">
-                  <Image
-                    src="/founder-portrait.jpg"
-                    alt="MASH VENTURES Leadership"
-                    fill
-                    sizes="(max-width: 1024px) 90vw, 384px"
-                    className="object-cover object-top"
-                    priority
-                  />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
-                </div>
-                <div className="relative z-10 -mt-12 px-5 pb-5">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-cyber-gold backdrop-blur-md font-tech">
-                    COMMAND // LEADERSHIP
-                  </span>
-                  <p className="mt-2 text-xs text-chrome/80">
-                    Directing mechanical deployment and live experiential production across India.
-                  </p>
-                </div>
-              </div>
+      {/* Hero */}
+      <section aria-labelledby="about-title" className="overflow-x-clip bg-[#0a0a0c] pb-20 pt-32 sm:pb-28 sm:pt-40">
+        <div className={`${container} grid gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-16`}>
+          <div>
+            <p data-scramble className="font-mono text-xs uppercase tracking-[0.2em] text-mash-red">
+              About MASH VENTURES
+            </p>
+            <h1 id="about-title" data-reveal="lines" className="h-display mt-4 text-[clamp(2.8rem,7.5vw,6.5rem)] leading-[0.92]">
+              {SITE.taglinePrimary}
+            </h1>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-chrome/75 sm:text-xl">
+              We put full-size robot characters on venue floors across India. A trained performer is inside every suit,
+              and our crew handles the rest.
+            </p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <span data-magnetic className="inline-flex w-full sm:w-auto">
+                <Link href="/contact#book" className={`${btnPrimary} w-full sm:w-auto`}>
+                  Book a robot
+                </Link>
+              </span>
+              <span data-magnetic className="inline-flex w-full sm:w-auto">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btnGhost} w-full sm:w-auto`}>
+                  <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" /> Chat on WhatsApp
+                </a>
+              </span>
             </div>
           </div>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-gunmetal/60 p-5 sm:p-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-mash-red font-tech">
-                01 // MISSION DIRECTIVE
-              </p>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-chrome/80">
-                Turn ordinary venues into unforgettable spectacles through interactive robotic units.
-              </p>
+          <figure className="mx-auto w-full max-w-sm lg:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e11]">
+              <Image
+                src="/founder-portrait.jpg"
+                alt="The team lead at MASH VENTURES"
+                fill
+                priority
+                sizes="(min-width: 1024px) 34vw, 90vw"
+                className="object-cover object-top"
+              />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+              <div aria-hidden="true" data-wipe className="pointer-events-none absolute inset-0 z-10 origin-top scale-y-0 bg-[#0a0a0c]" />
             </div>
-            <div className="rounded-2xl border border-white/10 bg-gunmetal/60 p-5 sm:p-7">
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-cyber-gold font-tech">
-                02 // FUTURE VISION
-              </p>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-chrome/80">
-                Build a scalable robotic entertainment fleet where technology and live storytelling meet.
-              </p>
-            </div>
-          </div>
-
+            <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/45">
+              Leadership / {SITE.name}
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <WhyMash />
-      <TaglineBand />
+
+      {/* What we bring vs what you keep */}
+      <section aria-labelledby="split-title" className="border-t border-white/10 bg-[#0c0d10] py-20 sm:py-28">
+        <div className={container}>
+          <p className="eyebrow">How we work</p>
+          <h2 id="split-title" data-reveal="lines" className="h-display mt-4 max-w-2xl text-3xl sm:text-5xl">
+            We supply the robot. You run the room.
+          </h2>
+          <div data-reveal="up" className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2">
+            {split.map((s, i) => (
+              <div key={s.k} className="bg-[#0c0d10] p-7 sm:p-10">
+                <span className="font-mono text-xs text-mash-red">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="h-display mt-6 text-2xl sm:text-3xl">{s.k}</h3>
+                <p className="mt-3 max-w-md text-base leading-relaxed text-chrome/65">{s.v}</p>
+              </div>
+            ))}
+          </div>
+
+          {/* Fact sheet */}
+          <ul data-reveal="up" className="mt-16 grid border-t border-white/10 sm:grid-cols-2 lg:grid-cols-4">
+            {facts.map((f) => {
+              const inner = (
+                <>
+                  <p data-scramble className="font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/45">
+                    {f.k}
+                  </p>
+                  <p className="mt-3 flex items-start justify-between gap-3 text-lg font-medium text-white">
+                    {f.v}
+                    {f.href && (
+                      <ArrowUpRight size={18} aria-hidden="true" className="mt-1 shrink-0 text-chrome/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                    )}
+                  </p>
+                </>
+              );
+              const ext = f.href?.startsWith("http");
+              return (
+                <li key={f.k} className="border-b border-white/10 sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-r lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(4n)]:border-r-0">
+                  {f.href ? (
+                    <a
+                      href={f.href}
+                      target={ext ? "_blank" : undefined}
+                      rel={ext ? "noopener noreferrer" : undefined}
+                      className="group block p-6 transition-colors duration-300 hover:bg-white/[0.03] lg:px-8"
+                    >
+                      {inner}
+                    </a>
+                  ) : (
+                    <div className="p-6 lg:px-8">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <CharactersSection />
+
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },

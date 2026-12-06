@@ -5,7 +5,7 @@ export const faqs = [
   },
   {
     q: "Do you organise complete events?",
-    a: "No. We specialise strictly in robotic character appearances and experiential entertainment—not full event management.",
+    a: "No. We supply the robot appearance and its crew. Your event team runs the rest.",
   },
   {
     q: "Where can robotic units be deployed?",
@@ -13,7 +13,7 @@ export const faqs = [
   },
   {
     q: "How do I book a unit?",
-    a: "Submit a Mission Request on the booking form or message us directly on WhatsApp with your date, venue and duration.",
+    a: "Send the form on this page or message us on WhatsApp with your date, venue and duration.",
   },
   {
     q: "Can deployments be customised for a brand?",
@@ -21,6 +21,6 @@ export const faqs = [
   },
   {
     q: "How early should I submit a request?",
-    a: "As early as possible—peak dates fill fast and early confirmation ensures smooth logistics.",
+    a: "Two to three weeks ahead is ideal. Weekends and festive dates go first.",
   },
 ];

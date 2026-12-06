@@ -41,8 +41,8 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/characters", label: "Characters" },
-  { href: "/experiences", label: "Experiences" },
+  { href: "/characters", label: "Fleet" },
+  { href: "/experiences", label: "Services" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -54,10 +54,10 @@ export function absoluteUrl(path = "/") {
 
 export const DEFAULT_WHATSAPP_MESSAGE = `🤖 HELLO, MASH VENTURES!
 
-ROBOTIC DEPLOYMENT REQUEST INITIATED.
+ROBOTIC EXPERIENCE REQUEST INITIATED.
 EVENT MODE: ACTIVATED.
 
-Please share unit availability, deployment packages, and booking details.
+Please share your available robot characters, event packages and booking details.
 
 AWAITING TRANSMISSION... ⚡`;
 

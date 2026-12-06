@@ -1,15 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/space-grotesk";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
 import MotionProvider from "@/components/ui/MotionProvider";
+import Choreography from "@/components/ui/Choreography";
 import JsonLd from "@/components/ui/JsonLd";
 import Toaster from "@/components/ui/Toaster";
 import { SITE } from "@/lib/site";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+
+// Display: Archivo variable, widened for an engineered, industrial voice.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
+const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex", display: "swap" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 export const viewport: Viewport = {
   themeColor: "#0b0c0e",
@@ -89,13 +95,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en-IN" className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`} suppressHydrationWarning>
       <head>
         <link rel="icon" href="/mash-icon-transparent.png" type="image/png" />
         <link rel="shortcut icon" href="/mash-icon-transparent.png" type="image/png" />
         <link rel="apple-touch-icon" href="/mash-icon-transparent.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </head>
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         <a
@@ -107,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <MotionProvider>
           <Navbar />
           <main id="main">{children}</main>
+          <Choreography />
           <Footer />
           <WhatsAppButton />
           <Toaster />

@@ -9,9 +9,8 @@ export type Character = {
   idealFor: string[];
   highlights: string[];
   available: boolean;
-  /** Enables interactive 3D showcase + render fallback */
+  /** True when the unit has a licensed 3D model to show. */
   hasImage: boolean;
-  imagePath?: string;
   seoTitle: string;
   seoDescription: string;
 };
@@ -22,27 +21,26 @@ export const characters: Character[] = [
     unitId: "001",
     name: "001 (Bumblebee)",
     displayName: "Bumblebee",
-    role: "Energetic. Bold. Crowd magnet.",
-    summary: "High-impact yellow cybernetic unit built to draw crowds, interact live, and own every arrival.",
+    role: "Our flagship walkaround robot.",
+    summary: "A full-size yellow cybernetic robot character that walks your floor, greets guests and poses for photos.",
     description: [
-      "Unit 001 (Bumblebee) pairs sculpted metallic-gold armor with electric-cyan optics and responsive movement.",
-      "Built for real-world interaction across malls, launches, brand activations, and milestone celebrations.",
+      "Bumblebee arrives in full metallic yellow armour with glowing optics and moves through the crowd with a trained performer inside.",
+      "Booked for malls, launches, corporate stages and weddings.",
     ],
     idealFor: ["Mall footfall drives", "Brand launches", "Family & kids events", "Weddings & celebrations"],
-    highlights: ["360° interactive presence", "Metallic gold armor", "Photo & meet-and-greet ready"],
+    highlights: ["Walkaround and stage entry", "Photo and meet-and-greet sessions", "Branded moments on request"],
     available: true,
     hasImage: true,
-    imagePath: "/hero-robot.jpg",
-    seoTitle: "001 (Bumblebee) | Operational Robotic Unit",
+    seoTitle: "001 (Bumblebee) | Robot Character for Events",
     seoDescription:
-      "Meet 001 (Bumblebee), MASH VENTURES' operational robotic unit for mall activations, brand launches and live events across India.",
+      "Meet 001 (Bumblebee), MASH VENTURES' robot character for mall activations, brand launches and live events across India.",
   },
   {
     slug: "titan",
     unitId: "002",
     name: "002 (Titan)",
     displayName: "Titan",
-    role: "Power. Presence. Dominance.",
+    role: "Tall stage unit for keynotes.",
     summary: "A towering, authoritative robotic unit currently preparing for field deployment.",
     description: [
       "Unit 002 (Titan) is engineered for corporate stages, keynotes, and flagship reveals.",
@@ -59,7 +57,7 @@ export const characters: Character[] = [
     unitId: "003",
     name: "003 (Colossus)",
     displayName: "Colossus",
-    role: "Heavy armour. Maximum impact.",
+    role: "Heavy-armour atrium centrepiece.",
     summary: "Heavy-armour spectacle built for mega venues and large-scale brand centrepieces.",
     description: [
       "Unit 003 (Colossus) is under development for atrium takeovers and festival headline moments.",
@@ -76,7 +74,7 @@ export const characters: Character[] = [
     unitId: "004",
     name: "004 (Next Unit)",
     displayName: "Next Unit",
-    role: "Future deployment in progress.",
+    role: "Next build, in design.",
     summary: "More robotic units and interactive configurations are currently in engineering.",
     description: ["Fleet expansion in progress."],
     idealFor: [],
@@ -87,6 +85,9 @@ export const characters: Character[] = [
     seoDescription: "New robotic units from MASH VENTURES are in development.",
   },
 ];
+
+/** The unit featured in the home page 3D section. */
+export const flagship = characters[0];
 
 export const availableCharacters = characters.filter((c) => c.available);
 

@@ -17,7 +17,7 @@ export default function WhatsAppButton() {
       {/* 2. Stickied WhatsApp Button in the bottom-right corner */}
       <aside
         aria-label="Contact via WhatsApp"
-        className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] flex items-center justify-center pointer-events-auto select-none"
+        className="wa-fab fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[100] flex items-center justify-center pointer-events-auto select-none"
       >
         {/* Glowing Ambient Halo */}
         <div

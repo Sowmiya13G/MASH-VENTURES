@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import CharacterVisual from "@/components/ui/CharacterVisual";
+import UnitIllustration from "@/components/ui/UnitIllustration";
 import JsonLd from "@/components/ui/JsonLd";
+import { WhatsAppGlyph } from "@/components/ui/BrandIcons";
 import BookingSection from "@/components/sections/BookingSection";
+import ProcessSection from "@/components/sections/ProcessSection";
 import { btnGhost, btnPrimary, container } from "@/components/ui/styles";
-import { availableCharacters, getCharacter } from "@/data/characters";
+import { availableCharacters, characters, getCharacter } from "@/data/characters";
+import { whatsappLink } from "@/lib/site";
 import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
 
 type Params = { slug: string };
@@ -26,99 +30,145 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   });
 }
 
+const sheet =
+  "bg-[linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:24px_24px]";
+
 export default async function CharacterPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const c = getCharacter(slug);
   if (!c) notFound();
 
-  const others = availableCharacters.filter((o) => o.slug !== c.slug);
+  const rest = characters.filter((o) => o.slug !== c.slug);
 
   return (
     <>
-      <article className="bg-charcoal pt-28 sm:pt-32 overflow-x-clip">
-        <div className={container}>
-          <nav aria-label="Breadcrumb" className="text-xs uppercase tracking-widest text-chrome/60 font-tech">
-            <Link href="/" className="hover:text-white">Home</Link> /{" "}
-            <Link href="/characters" className="hover:text-white">Fleet</Link> /{" "}
-            <span className="text-white">{c.name}</span>
+      <article className="overflow-x-clip bg-[#0a0a0c]">
+        {/* Hero: name and actions beside the unit on its stage */}
+        <section aria-labelledby="unit-name" className={`${container} pb-20 pt-28 sm:pt-32 lg:pb-28`}>
+          <nav aria-label="Breadcrumb" className="font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/50">
+            <Link href="/" className="hover:text-white">Home</Link>
+            <span className="px-2 text-chrome/30">/</span>
+            <Link href="/characters" className="hover:text-white">Fleet</Link>
+            <span className="px-2 text-chrome/30">/</span>
+            <span className="text-chrome/80">{c.unitId}</span>
           </nav>
 
-          <div className="mt-8 grid items-start gap-10 pb-20 lg:grid-cols-2 lg:gap-12">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-gunmetal">
-              <CharacterVisual character={c} priority sizes="(min-width: 1024px) 50vw, 100vw" />
+          <div className="mt-10 grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+            <div>
+              <p data-scramble className="font-mono text-xs uppercase tracking-[0.2em] text-mash-red">
+                Unit {c.unitId} / {c.available ? "Available" : "In development"}
+              </p>
+              <h1 id="unit-name" data-reveal="lines" className="h-display mt-4 text-[clamp(3rem,8vw,6.5rem)] leading-[0.92]">
+                {c.displayName}
+              </h1>
+              <p className="mt-6 max-w-md text-base leading-relaxed text-chrome/75 sm:text-lg">{c.summary}</p>
+
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                <span data-magnetic className="inline-flex w-full sm:w-auto">
+                  <Link href={`/contact?character=${c.slug}#book`} className={`${btnPrimary} w-full sm:w-auto`}>
+                    Book unit {c.unitId}
+                  </Link>
+                </span>
+                <span data-magnetic className="inline-flex w-full sm:w-auto">
+                  <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className={`${btnGhost} w-full sm:w-auto`}>
+                    <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" /> Ask on WhatsApp
+                  </a>
+                </span>
+              </div>
             </div>
 
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-bold uppercase tracking-[0.25em] text-mash-red font-tech">
-                  UNIT {c.unitId}
+            <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#08090b] sm:aspect-[5/4] lg:aspect-[4/5] ${sheet}`}>
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid place-items-center">
+                <span
+                  data-chars
+                  data-parallax="10"
+                  className="h-display select-none text-[clamp(9rem,30vw,22rem)] leading-none text-transparent [-webkit-text-stroke:1.5px_rgb(255_255_255/0.07)]"
+                >
+                  {c.unitId}
                 </span>
-                {c.available && (
-                  <span className="flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold tracking-widest text-emerald-400 uppercase font-tech">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    OPERATIONAL
-                  </span>
-                )}
               </div>
-              <h1 className="mt-3 text-3xl font-bold uppercase tracking-tight sm:text-5xl lg:text-6xl break-words">
-                {c.name}
-              </h1>
-              <p className="mt-4 text-base sm:text-xl leading-relaxed text-chrome">{c.summary}</p>
-              <div className="mt-4 space-y-3 text-sm sm:text-base leading-relaxed text-chrome/75">
-                {c.description.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
+              <CharacterVisual character={c} />
+              <div aria-hidden="true" data-wipe className="pointer-events-none absolute inset-0 z-20 origin-top scale-y-0 bg-[#0a0a0c]" />
+            </div>
+          </div>
+        </section>
+
+        {/* Spec sheet */}
+        <section aria-labelledby="spec-title" className="border-t border-white/10 bg-[#0c0d10] py-20 sm:py-28">
+          <div className={container}>
+            <p className="eyebrow">Spec sheet</p>
+            <h2 id="spec-title" data-reveal="lines" className="h-display mt-4 max-w-xl text-3xl sm:text-5xl">
+              What unit {c.unitId} does on your floor.
+            </h2>
+
+            <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-20">
+              <div>
+                <p data-scramble className="font-mono text-[11px] uppercase tracking-[0.2em] text-chrome/45">
+                  Capabilities
+                </p>
+                <ol data-reveal="up" className="mt-4 border-t border-white/10">
+                  {c.highlights.map((h, i) => (
+                    <li key={h} className="grid grid-cols-[3rem_1fr] items-baseline border-b border-white/10 py-5">
+                      <span className="font-mono text-xs text-mash-red">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="text-lg font-medium text-white sm:text-xl">{h}</span>
+                    </li>
+                  ))}
+                </ol>
               </div>
-
-              <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-mash-red font-tech">Capabilities</h2>
-              <ul className="mt-3 space-y-2.5 text-sm">
-                {c.highlights.map((h) => (
-                  <li key={h} className="flex items-center gap-2.5">
-                    <Check size={16} className="text-mash-red shrink-0" /> {h}
-                  </li>
-                ))}
-              </ul>
-
-              <h2 className="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-mash-red font-tech">Mission Zones</h2>
-              <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
-                {c.idealFor.map((i) => (
-                  <li key={i} className="rounded-lg border border-white/10 bg-gunmetal/60 px-4 py-2.5 text-xs sm:text-sm">
-                    {i}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href={`/contact?character=${c.slug}#book`} className={`${btnPrimary} min-h-11 text-xs`}>
-                  Initiate Deployment
-                </Link>
-                <Link href="/characters" className={`${btnGhost} min-h-11 text-xs`}>
-                  All Units
-                </Link>
+              <div>
+                <p data-scramble className="font-mono text-[11px] uppercase tracking-[0.2em] text-chrome/45">
+                  Booked for
+                </p>
+                <ul data-reveal="up" className="mt-4 border-t border-white/10">
+                  {c.idealFor.map((i) => (
+                    <li key={i} className="flex items-center gap-4 border-b border-white/10 py-5 text-lg text-chrome/85 sm:text-xl">
+                      <span aria-hidden="true" className="h-2 w-2 shrink-0 rotate-45 bg-mash-red" />
+                      {i}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
+        </section>
 
-          {others.length > 0 && (
-            <section aria-labelledby="more-title" className="border-t border-white/10 pb-20 pt-10">
-              <h2 id="more-title" className="text-xs font-semibold uppercase tracking-[0.25em] text-mash-red font-tech">
-                More units
-              </h2>
-              <ul className="mt-5 flex flex-wrap gap-3">
-                {others.map((o) => (
-                  <li key={o.slug}>
-                    <Link
-                      href={`/characters/${o.slug}`}
-                      className="inline-block rounded-full border border-white/20 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition hover:border-mash-red hover:text-mash-red"
-                    >
-                      {o.name}
-                    </Link>
+        <ProcessSection />
+
+        {/* Rest of the fleet */}
+        {rest.length > 0 && (
+          <section aria-labelledby="fleet-more" className="py-20 sm:py-28">
+            <div className={container}>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <h2 id="fleet-more" data-reveal="lines" className="h-display text-3xl sm:text-5xl">
+                  The rest of the fleet.
+                </h2>
+                <Link href="/characters" className="link-arrow min-h-11 self-start sm:self-auto">
+                  All units <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+              <ul data-reveal="up" className="mt-12 grid gap-4 sm:grid-cols-3">
+                {rest.map((o) => (
+                  <li key={o.slug} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c0d10]">
+                    <div className="relative aspect-[4/5]">
+                      <div className="absolute inset-0 p-4">
+                        <UnitIllustration
+                          unitId={o.unitId}
+                          note="IN DESIGN"
+                          label={`Concept drawing of unit ${o.unitId}, in development`}
+                          className="opacity-80"
+                        />
+                      </div>
+                    </div>
+                    <div className="border-t border-white/10 p-5">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/45">In development</p>
+                      <h3 className="mt-2 text-lg font-semibold text-white">{o.name}</h3>
+                    </div>
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-        </div>
+            </div>
+          </section>
+        )}
       </article>
 
       <BookingSection defaultCharacter={c.name} />

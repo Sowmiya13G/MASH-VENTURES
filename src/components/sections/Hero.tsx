@@ -1,83 +1,106 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ChevronDown } from "lucide-react";
-import { SITE } from "@/lib/site";
+import { ArrowDown } from "lucide-react";
+import { whatsappLink } from "@/lib/site";
 import { btnGhost, btnPrimary, container } from "@/components/ui/styles";
-import HeroTransformationWrapper from "@/components/three/TransformationHero/HeroTransformationWrapper";
+import { WhatsAppGlyph } from "@/components/ui/BrandIcons";
+import HeroBackdrop from "@/components/sections/HeroBackdrop";
 
-const delay = (seconds: number) => ({ "--d": `${seconds}s` }) as CSSProperties;
+const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
+
+const lines = ["The robot your", "crowd will queue for"];
 
 export default function Hero() {
   return (
     <section
-      className="relative flex flex-col justify-between min-h-svh overflow-x-clip bg-charcoal"
       aria-labelledby="hero-title"
+      data-kinetic-hero
+      className="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-[#0a0a0c]"
     >
-      {/* Architectural Atmosphere & Radial Studio Glows */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="bg-grid absolute inset-0 opacity-60" />
-        <div className="animate-pulse-glow absolute right-[4%] top-[14%] h-[34rem] w-[34rem] rounded-full bg-mash-red/20 blur-[140px]" />
-        <div className="absolute right-[14%] bottom-[12%] h-[22rem] w-[22rem] rounded-full bg-cyber-gold/10 blur-[120px]" />
-        <div className="hidden lg:block absolute inset-y-0 left-0 w-[48%] bg-gradient-to-r from-charcoal via-charcoal/85 to-transparent" />
+      {/* Showcase: unit 001 turning slowly behind the type */}
+      <div data-kinetic-bg aria-hidden="true" className="absolute inset-0 -z-10">
+        <div className="backdrop-in absolute inset-x-0 top-[6%] bottom-[18%] sm:inset-y-0 lg:left-[38%] lg:-right-[4%]">
+          <HeroBackdrop />
+        </div>
+        {/* scrims keep the headline readable over the model */}
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_70%_45%,transparent_0%,rgb(10_10_12/0.35)_60%,#0a0a0c_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#0a0a0c] via-[#0a0a0c]/75 to-transparent" />
+        <div className="absolute inset-y-0 left-0 hidden w-[45%] bg-gradient-to-r from-[#0a0a0c]/80 to-transparent lg:block" />
       </div>
 
-      {/* Single Shared GSAP Transform Illustration Stage */}
-      <div className="relative z-10 h-[380px] sm:h-[460px] w-full lg:absolute lg:inset-0 lg:h-full">
-        <HeroTransformationWrapper />
-      </div>
+      <div className={`${container} pb-10 pt-36 sm:pb-14 lg:pb-16`}>
+        <h1
+          id="hero-title"
+          className="h-display text-[clamp(2.75rem,7.4vw,7.5rem)] leading-[0.95]"
+        >
+          {lines.map((line, i) => (
+            <span key={line} data-kinetic className="line-mask">
+              <span
+                style={d(0.1 + i * 0.09)}
+                className={`line-rise lg:whitespace-nowrap ${i === 1 ? "text-chrome/55" : ""}`}
+              >
+                {line}
+                {i < lines.length - 1 ? " " : ""}
+              </span>
+            </span>
+          ))}
+        </h1>
 
-      {/* Foreground Editorial Copy Overlay */}
-      <div
-        className={`${container} order-first lg:order-none relative z-20 pt-20 pb-2 sm:pt-26 sm:pb-4 lg:my-auto lg:py-28 lg:pointer-events-none`}
-      >
-        <div className="max-w-lg">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-chrome/90 backdrop-blur-md font-tech sm:mb-5">
-            <span className="h-1.5 w-1.5 rounded-full bg-mash-red animate-pulse" aria-hidden="true" />
-            <span>SYSTEM ONLINE // UNIT 001</span>
-          </div>
+        <div
+          style={d(0.32)}
+          aria-hidden="true"
+          className="rule-draw mt-10 h-px origin-left bg-white/15 sm:mt-14"
+        />
 
-          <h1
-            id="hero-title"
-            style={delay(0.04)}
-            className="fade-up max-w-2xl text-3xl font-extrabold uppercase leading-[0.98] tracking-tight sm:text-5xl lg:text-[3.25rem] xl:text-[3.65rem] font-display"
+        <div
+          data-kinetic-row
+          className="mt-8 grid items-center gap-8 lg:grid-cols-[1fr_auto_auto] lg:gap-12"
+        >
+          <p
+            style={d(0.4)}
+            className="fade-up max-w-sm text-base text-chrome/80 sm:text-lg"
           >
-            <span className="text-chrome-gradient lg:whitespace-nowrap">Engineered</span>
-            <br />
-            <span className="text-mash-red lg:whitespace-nowrap">To Impress.</span>
-          </h1>
-
-          <div style={delay(0.12)} className="fade-up">
-            <p className="mt-3 sm:mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-white/90 sm:text-base lg:text-lg font-tech">
-              {SITE.headline}
-            </p>
-
-            <p className="mt-2.5 max-w-md text-xs sm:text-base leading-relaxed text-chrome/75">
-              Autonomous interactive units built to command venues, activate brands, and move crowds.
-            </p>
-          </div>
+            Robot appearances for malls, launches, corporate stages and
+            weddings.
+          </p>
 
           <div
-            style={delay(0.18)}
-            className="fade-up pointer-events-auto mt-5 sm:mt-7 flex flex-col gap-2.5 sm:flex-row sm:gap-4"
+            style={d(0.48)}
+            className="fade-up flex flex-col gap-3 sm:flex-row"
           >
-            <Link href="/characters" className={`${btnPrimary} min-h-11 w-full sm:w-auto text-center text-xs`}>
-              Explore the Fleet
-            </Link>
-            <Link href="/contact#book" className={`${btnGhost} min-h-11 w-full sm:w-auto text-center text-xs`}>
-              Initiate Booking
-            </Link>
+            <span data-magnetic className="inline-flex w-full sm:w-auto">
+              <Link
+                href="/contact#book"
+                className={`${btnPrimary} w-full sm:w-auto`}
+              >
+                Book a robot
+              </Link>
+            </span>
+            <span data-magnetic className="inline-flex w-full sm:w-auto">
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btnGhost} w-full sm:w-auto`}
+              >
+                <WhatsAppGlyph className="h-4 w-4 text-[#25D366]" /> Chat on
+                WhatsApp
+              </a>
+            </span>
           </div>
+
+          <a
+            href="#unit"
+            style={d(0.6)}
+            className="fade-up group hidden items-center gap-3 text-sm text-chrome/75 transition-colors hover:text-white lg:inline-flex"
+          >
+            <span className="grid h-11 w-11 place-items-center rounded-full border border-white/25 transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0.5 group-hover:border-white/60">
+              <ArrowDown size={16} aria-hidden="true" />
+            </span>
+            See unit 001 in 3D
+          </a>
         </div>
       </div>
-
-      <a
-        href="#characters"
-        aria-label="Scroll to fleet"
-        className="pointer-events-auto absolute bottom-8 left-8 hidden z-20 items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-chrome/55 transition hover:text-white lg:inline-flex font-tech"
-      >
-        <ChevronDown size={16} className="animate-bounce text-mash-red" aria-hidden="true" />
-        <span>Scroll to Fleet</span>
-      </a>
     </section>
   );
 }

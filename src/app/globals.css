@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -9,15 +8,16 @@
   --color-chrome: #c9ced6;
   --color-gunmetal: #1c1f24;
   --color-charcoal: #0b0c0e;
-  --font-sans: "Rajdhani", "Space Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Orbitron", "Rajdhani", sans-serif;
-  --font-tech: "Rajdhani", monospace, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-archivo), var(--font-plex), sans-serif;
+  --font-tech: var(--font-plex), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
 }
 
 html {
   scroll-behavior: smooth;
   background: var(--color-charcoal);
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -53,14 +53,67 @@ body {
   color: #fff;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
-  letter-spacing: 0.04em;
+  font-stretch: 108%;
+  letter-spacing: -0.015em;
 }
+
+/* ---------- Shared type ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-mash-red);
+}
+
+.h-display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Arrow link: underline draws on hover, arrow nudges */
+.link-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #fff;
+}
+.link-arrow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 1.5rem;
+  bottom: 0.55rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-arrow:hover::after { transform: scaleX(1); }
+.link-arrow svg { transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+.link-arrow:hover svg { transform: translateX(3px); }
+
+/* Linked card lifts 2px; photo inside zooms slightly */
+.card-lift {
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), border-color 260ms ease;
+}
+.card-lift:hover { transform: translateY(-2px); }
+.photo-zoom img { transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1); }
+.photo-zoom:hover img { transform: scale(1.025); }
 
 ::selection {
   background: var(--color-mash-red);
@@ -121,6 +174,36 @@ h1, h2, h3, h4, .font-display {
   animation-delay: var(--d, 0s);
 }
 
+/* Hero photo settles in once on load */
+@keyframes photo-settle {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.hero-photo { animation: photo-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Hero: 3D backdrop fades up behind the type */
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+.backdrop-in { animation: backdrop-in 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+
+/* Hero: hairline draws in once; headline lines rise out of a mask */
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.rule-draw { animation: rule-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0s); }
+
+.line-mask { display: block; overflow: hidden; padding-bottom: 0.06em; }
+@keyframes line-rise {
+  from { transform: translateY(110%) rotate(5deg); }
+  to { transform: translateY(0) rotate(0); }
+}
+.line-rise {
+  display: block;
+  transform-origin: 0% 100%;
+  animation: line-rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
 /* HUD Scanning line for futuristic UI elements */
 @keyframes hud-scan {
   0% { transform: translateY(-100%); opacity: 0; }
@@ -152,5 +235,10 @@ h1, h2, h3, h4, .font-display {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .animate-pulse-glow, .animate-scan, .fade-up, .animate-hud-scan, .animate-logo-shimmer, .animate-float-slow { animation: none; }
+  .animate-pulse-glow, .animate-scan, .fade-up, .hero-photo, .backdrop-in, .rule-draw, .line-rise, .animate-hud-scan, .animate-logo-shimmer, .animate-float-slow { animation: none; }
+  .card-lift:hover, .photo-zoom:hover img { transform: none; }
 }
+
+/* Floating WhatsApp button steps aside while the full-screen menu is open */
+.wa-fab { transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+html[data-menu="open"] .wa-fab { opacity: 0; pointer-events: none; }
