@@ -27,7 +27,7 @@ function Label({ children }: { children: ReactNode }) {
 const navLink = `group relative ${linkCls}`;
 
 const social =
-  "grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chrome/70 transition-[transform,color,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-white/50 hover:text-white";
+  "grid h-11 w-11 place-items-center rounded-full text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:scale-105";
 
 export default function Footer() {
   const wa = whatsappLink();
@@ -79,13 +79,13 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-6 flex gap-3">
-              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={social}>
+              <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className={`${social} bg-[#25D366]`}>
                 <WhatsAppGlyph className="h-[18px] w-[18px]" />
               </a>
-              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={social}>
+              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={`${social} bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]`}>
                 <InstagramGlyph className="h-[18px] w-[18px]" />
               </a>
-              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={social}>
+              <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={`${social} bg-[#0A66C2]`}>
                 <LinkedInGlyph className="h-[18px] w-[18px]" />
               </a>
             </div>

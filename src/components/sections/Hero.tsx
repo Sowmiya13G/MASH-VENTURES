@@ -31,7 +31,7 @@ export default function Hero() {
       <div className={`${container} pb-10 pt-36 sm:pb-14 lg:pb-16`}>
         <h1
           id="hero-title"
-          className="h-display text-[clamp(2.75rem,7.4vw,7.5rem)] leading-[0.95]"
+          className="h-display text-[clamp(2.75rem,6.6vw,6.5rem)] leading-[0.95]"
         >
           {lines.map((line, i) => (
             <span key={line} data-kinetic className="line-mask">

@@ -6,9 +6,9 @@ import { availableCharacters } from "@/data/characters";
 import { breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Robotic Fleet | 001 (Bumblebee), 002 (Titan), 003 (Colossus)",
+  title: "Robotic Fleet | 001 (Bumblebee), 002 (Optimus Prime), 003 (Megatron)",
   description:
-    "Explore MASH VENTURES' robotic fleet including 001 (Bumblebee), 002 (Titan) and 003 (Colossus) for malls, launches and live events across India.",
+    "Explore MASH VENTURES' robotic fleet including 001 (Bumblebee), 002 (Optimus Prime), 003 (Megatron) and 004 (Hulkbuster) for malls, launches and live events across India.",
   path: "/characters",
   keywords: ["robotic characters India", "robot characters for events", "robot mascot hire"],
 });
