@@ -20,7 +20,7 @@ export default function BookingSection({ defaultCharacter = "", defaultExperienc
   // Brand colours so each channel is recognisable at a glance.
   const channels = [
     { label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, icon: <Mail size={18} aria-hidden="true" />, ext: false, tone: "bg-[#EA4335]" },
-    { label: "Instagram", value: "@mashventures", href: SITE.instagram, icon: <InstagramGlyph className="h-[18px] w-[18px]" />, ext: true, tone: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]" },
+    { label: "Instagram", value: "@mashventuresindia", href: SITE.instagram, icon: <InstagramGlyph className="h-[18px] w-[18px]" />, ext: true, tone: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]" },
     { label: "LinkedIn", value: "MASH VENTURES", href: SITE.linkedin, icon: <LinkedInGlyph className="h-[18px] w-[18px]" />, ext: true, tone: "bg-[#0A66C2]" },
     { label: "Studio", value: "Alathur, Kanchipuram", href: SITE.mapsUrl, icon: <MapPin size={18} aria-hidden="true" />, ext: true, tone: "bg-[#34A853]" },
   ];

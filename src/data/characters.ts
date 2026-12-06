@@ -17,7 +17,7 @@ export type Character = {
 
 export const characters: Character[] = [
   {
-    slug: "striker",
+    slug: "bumblebee",
     unitId: "001",
     name: "001 (Bumblebee)",
     displayName: "Bumblebee",
@@ -31,9 +31,9 @@ export const characters: Character[] = [
     highlights: ["Walkaround and stage entry", "Photo and meet-and-greet sessions", "Branded moments on request"],
     available: true,
     hasImage: true,
-    seoTitle: "001 (Bumblebee) | Robot Character for Events",
+    seoTitle: "Bumblebee Robot for Events in India | Unit 001",
     seoDescription:
-      "Meet 001 (Bumblebee), MASH VENTURES' robot character for mall activations, brand launches and live events across India.",
+      "Book Bumblebee, a full-size walkaround robot with a trained performer inside, for malls, launches, corporate stages and weddings across India.",
   },
   {
     slug: "optimus-prime",

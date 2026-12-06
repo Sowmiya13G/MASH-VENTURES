@@ -80,7 +80,7 @@ export function buildMetadata({ title, description, path, image, keywords, noind
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "EntertainmentBusiness"],
     "@id": `${SITE.url}/#organization`,
     name: SITE.name,
     legalName: "MASH VENTURES",
@@ -103,19 +103,14 @@ export function organizationJsonLd() {
       postalCode: SITE.postalCode,
     },
     hasMap: SITE.mapsUrl,
-    areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "AdministrativeArea", name: "Tamil Nadu" },
-      { "@type": "AdministrativeArea", name: "Karnataka" },
-      { "@type": "AdministrativeArea", name: "Maharashtra" },
-      { "@type": "AdministrativeArea", name: "Delhi NCR" },
-    ],
+    email: SITE.email,
+    areaServed: { "@type": "Country", name: "India" },
     knowsAbout: [
-      "Robotic characters for events",
-      "Experiential brand activations",
-      "Mall entertainment spectacles",
-      "Product launch reveals",
-      "Interactive mecha character entertainment",
+      "Corporate event entertainment",
+      "Robot characters for events",
+      "Brand activations",
+      "Mall activations",
+      "Wedding entertainment",
     ],
     ...(sameAsLinks().length ? { sameAs: sameAsLinks() } : {}),
     contactPoint: [

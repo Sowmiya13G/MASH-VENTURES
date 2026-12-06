@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Send } from "lucide-react";
+import { Check, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 import { DURATIONS, enquirySchema, type EnquiryInput } from "@/lib/enquiry";
 import { availableCharacters } from "@/data/characters";
 import { experiences } from "@/data/experiences";
 import { btnPrimary } from "@/components/ui/styles";
 
-// Drafting-sheet fields: a single rule that turns red and thickens on focus.
+// Boxed fields: a soft panel that lifts on hover and takes a red ring on focus.
 const inputClass =
-  "w-full resize-none border-0 border-b border-white/15 bg-transparent px-0 py-3 text-base text-white [color-scheme:dark] placeholder:text-chrome/30 transition-[border-color,box-shadow] duration-300 hover:border-white/35 focus:border-mash-red focus:shadow-[0_1px_0_0_#c90010] focus:outline-none aria-[invalid=true]:border-mash-red [&>option]:bg-zinc-900 [&>option]:text-white";
-const labelClass = "block font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/50";
+  "mt-2 w-full resize-none rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-base text-white [color-scheme:dark] placeholder:text-chrome/30 transition-[border-color,background-color,box-shadow] duration-300 hover:border-white/25 focus:border-mash-red focus:bg-white/[0.05] focus:outline-none focus:ring-4 focus:ring-mash-red/15 aria-[invalid=true]:border-mash-red/70";
+const labelClass = "block font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/60";
 
 type FieldProps = {
   id: keyof EnquiryInput;
@@ -44,6 +44,50 @@ const a11y = (id: string, error?: string) => ({
   "aria-describedby": error ? `${id}-error` : undefined,
 });
 
+type Option = { value: string; label: string; hint?: string };
+
+type ChoiceGroupProps = {
+  id: keyof EnquiryInput;
+  label: string;
+  options: Option[];
+  error?: string;
+  registration: UseFormRegisterReturn;
+};
+
+// Tap-to-pick chips instead of dropdowns: every option is visible, one tap selects.
+function ChoiceGroup({ id, label, options, error, registration }: ChoiceGroupProps) {
+  return (
+    <fieldset
+      className="sm:col-span-2"
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? `${id}-error` : undefined}
+    >
+      <legend className={labelClass}>{label}</legend>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o.value} className="relative cursor-pointer">
+            <input type="radio" value={o.value} className="peer sr-only" {...registration} />
+            <span
+              className={`flex min-h-11 items-center gap-2 rounded-full border px-4 text-sm transition-[background-color,border-color,color,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.97] ${
+                error ? "border-mash-red/60" : "border-white/15"
+              } text-chrome/75 hover:border-white/40 hover:text-white peer-checked:border-mash-red peer-checked:bg-mash-red peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-white [&>svg]:hidden peer-checked:[&>svg]:block`}
+            >
+              <Check size={14} aria-hidden="true" />
+              {o.label}
+              {o.hint && <span className="font-mono text-[10px] uppercase tracking-[0.14em] opacity-60">{o.hint}</span>}
+            </span>
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`${id}-error`} role="alert" className="mt-2 text-sm text-mash-red">
+          {error}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
 type BookingFormProps = {
   defaultCharacter?: string;
   defaultExperience?: string;
@@ -69,7 +113,7 @@ export default function BookingForm({
     formState: { errors },
   } = useForm<EnquiryInput>({
     resolver: zodResolver(enquirySchema),
-    defaultValues: { character: defaultCharacter, experience: defaultExperience },
+    defaultValues: { character: defaultCharacter, experience: defaultExperience, duration: "" },
   });
 
   useEffect(() => {
@@ -215,55 +259,35 @@ export default function BookingForm({
         />
       </Field>
 
-      <Field id="experience" label="Service *" error={errors.experience?.message}>
-        <select
-          id="experience"
-          className={inputClass}
-          {...a11y("experience", errors.experience?.message)}
-          {...register("experience")}
-        >
-          <option value="">Choose a service</option>
-          {experiences.map((e) => (
-            <option key={e.slug} value={e.title}>
-              {e.title}
-            </option>
-          ))}
-          <option value="Custom Deployment">Something else</option>
-        </select>
-      </Field>
+      <ChoiceGroup
+        id="experience"
+        label="Service *"
+        error={errors.experience?.message}
+        registration={register("experience")}
+        options={[
+          ...experiences.map((e) => ({ value: e.title, label: e.title })),
+          { value: "Custom Deployment", label: "Something else" },
+        ]}
+      />
 
-      <Field id="character" label="Robot *" error={errors.character?.message}>
-        <select
-          id="character"
-          className={inputClass}
-          {...a11y("character", errors.character?.message)}
-          {...register("character")}
-        >
-          <option value="">Choose a robot</option>
-          {availableCharacters.map((c) => (
-            <option key={c.slug} value={c.name}>
-              {c.name}
-            </option>
-          ))}
-          <option value="Custom Requirement">Not sure yet</option>
-        </select>
-      </Field>
+      <ChoiceGroup
+        id="character"
+        label="Robot *"
+        error={errors.character?.message}
+        registration={register("character")}
+        options={[
+          ...availableCharacters.map((c) => ({ value: c.name, label: c.name, hint: "Live" })),
+          { value: "Custom Requirement", label: "Not sure yet" },
+        ]}
+      />
 
-      <Field id="duration" label="How long *" error={errors.duration?.message} className="sm:col-span-2">
-        <select
-          id="duration"
-          className={inputClass}
-          {...a11y("duration", errors.duration?.message)}
-          {...register("duration")}
-        >
-          <option value="">Choose a duration</option>
-          {DURATIONS.map((d) => (
-            <option key={d} value={d}>
-              {d}
-            </option>
-          ))}
-        </select>
-      </Field>
+      <ChoiceGroup
+        id="duration"
+        label="How long * (4 hours minimum)"
+        error={errors.duration?.message}
+        registration={register("duration")}
+        options={DURATIONS.map((d) => ({ value: d, label: d }))}
+      />
 
       <Field
         id="requirements"

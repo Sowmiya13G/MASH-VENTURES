@@ -19,11 +19,11 @@ export const SITE = {
   taglineSecondary: "Bring Your Brand to Life.",
   headline: "More Than Robots. Experiences That Move Crowds.",
   description:
-    "Larger-than-life robotic units for malls, brand activations, corporate events and celebrations across India.",
+    "Full-size robot characters for corporate events, mall activations, brand launches and weddings across India.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "mashventuresindia@gmail.com",
   whatsapp: (process.env.NEXT_PUBLIC_WHATSAPP ?? "919003490627").replace(/\D/g, ""),
   linkedin: process.env.NEXT_PUBLIC_LINKEDIN ?? "https://www.linkedin.com/in/mash-ventures-529792446",
-  instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "https://www.instagram.com/mashventures",
+  instagram: process.env.NEXT_PUBLIC_INSTAGRAM ?? "https://www.instagram.com/mashventuresindia",
   mapsUrl: "https://maps.app.goo.gl/RxDvB7U3QJWpY2fT6",
   address:
     "No. 2/147, Gangai Amman Kovil Street, near Indian Petrol Bunk, J J Nagar, Alathur, Kanchipuram, Tamil Nadu 603110",

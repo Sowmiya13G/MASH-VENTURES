@@ -21,7 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/characters", 0.9, "weekly"),
     ...availableCharacters.map((c) => entry(`/characters/${c.slug}`, 0.8, "monthly")),
     entry("/experiences", 0.9, "weekly"),
-    ...experiences.map((e) => entry(`/experiences/${e.slug}`, 0.8, "monthly")),
+    // Corporate is the lead service, so it gets a higher priority.
+    ...experiences.map((e) => entry(`/experiences/${e.slug}`, e.slug === "corporate-experiences" ? 0.9 : 0.8, "monthly")),
     entry("/about", 0.6, "monthly"),
     entry("/contact", 0.7, "monthly"),
   ];

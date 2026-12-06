@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "MASH VENTURES | Robotic Character Experiences in India",
+    default: "Robot Characters for Events in India | MASH VENTURES",
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
@@ -48,13 +48,7 @@ export const metadata: Metadata = {
   publisher: SITE.name,
   formatDetection: { email: false, address: false, telephone: false },
   alternates: { canonical: SITE.url },
-  icons: {
-    icon: [
-      { url: "/mash-icon-transparent.png", type: "image/png" },
-    ],
-    shortcut: "/mash-icon-transparent.png",
-    apple: "/mash-icon-transparent.png",
-  },
+  // Icons come from src/app/favicon.ico, icon.png and apple-icon.png (Next.js file conventions).
   robots: {
     index: true,
     follow: true,
@@ -96,11 +90,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${archivo.variable} ${plex.variable} ${plexMono.variable}`} suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/mash-icon-transparent.png" type="image/png" />
-        <link rel="shortcut icon" href="/mash-icon-transparent.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/mash-icon-transparent.png" />
-      </head>
       <body className="min-h-screen antialiased" suppressHydrationWarning>
         <a
           href="#main"

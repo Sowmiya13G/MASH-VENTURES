@@ -1,4 +1,4 @@
-﻿import type { NextConfig } from "next";
+import type { NextConfig } from "next";
 
 const isPreview = process.env.VERCEL_ENV === "preview" || (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production");
 
@@ -27,10 +27,6 @@ const nextConfig: NextConfig = {
     return [
       { source: "/:path*", headers: securityHeaders },
       {
-        source: "/characters/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-      {
         source: "/models/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
@@ -38,6 +34,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Bumblebee's page moved from /characters/striker to a URL that matches its name.
+      { source: "/characters/striker", destination: "/characters/bumblebee", permanent: true },
       // 301 Permanent Canonical Redirection: apex domain -> www canonical domain
       {
         source: "/:path*",

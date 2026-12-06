@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Plus } from "lucide-react";
 import JsonLd from "@/components/ui/JsonLd";
 import { WhatsAppGlyph } from "@/components/ui/BrandIcons";
 import BookingSection from "@/components/sections/BookingSection";
@@ -11,7 +11,7 @@ import { btnGhost, btnPrimary, container } from "@/components/ui/styles";
 import { flagship } from "@/data/characters";
 import { experiences, getExperience } from "@/data/experiences";
 import { whatsappLink } from "@/lib/site";
-import { breadcrumbJsonLd, buildMetadata, serviceJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, buildMetadata, faqJsonLd, serviceJsonLd } from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -135,6 +135,34 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
           </div>
         </section>
 
+        {e.faqs && e.faqs.length > 0 && (
+          <section aria-labelledby="faq-title" className="border-t border-white/10 py-20 sm:py-28">
+            <div className={`${container} grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
+              <div>
+                <p className="eyebrow">Questions</p>
+                <h2 id="faq-title" data-reveal="lines" className="h-display mt-4 text-3xl sm:text-5xl">
+                  Before you book.
+                </h2>
+              </div>
+              <div data-reveal="up" className="border-t border-white/10">
+                {e.faqs.map((f) => (
+                  <details key={f.q} className="group border-b border-white/10">
+                    <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-medium text-white sm:text-xl [&::-webkit-details-marker]:hidden">
+                      {f.q}
+                      <Plus
+                        size={20}
+                        aria-hidden="true"
+                        className="shrink-0 text-chrome/50 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-open:rotate-45 group-open:text-mash-red"
+                      />
+                    </summary>
+                    <p className="max-w-xl pb-6 text-base leading-relaxed text-chrome/65">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <ProcessSection />
 
         {/* Other services */}
@@ -193,6 +221,7 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
             path: `/experiences/${e.slug}`,
             serviceType: e.title,
           }),
+          ...(e.faqs?.length ? [faqJsonLd(e.faqs)] : []),
         ]}
       />
     </>

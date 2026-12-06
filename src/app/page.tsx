@@ -13,12 +13,12 @@ import { availableCharacters } from "@/data/characters";
 
 export const metadata: Metadata = {
   ...buildMetadata({
-    title: "MASH VENTURES | Robotic Character Experiences in India",
+    title: "Robot Characters for Events in India | MASH VENTURES",
     description:
-      "Larger-than-life robotic characters for malls, brands, corporates, exhibitions, launches and celebrations in India. Engineered to impress. Bring your brand to life.",
+      "Hire a full-size robot character for corporate events, mall activations, brand launches and weddings. Based near Chennai, booking across India.",
     path: "/",
   }),
-  title: { absolute: "MASH VENTURES | Robotic Character Experiences in India" },
+  title: { absolute: "Robot Characters for Events in India | MASH VENTURES" },
 };
 
 export default function HomePage() {

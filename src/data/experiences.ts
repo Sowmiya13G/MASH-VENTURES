@@ -12,9 +12,59 @@ export type Experience = {
   seoTitle: string;
   seoDescription: string;
   keywords: string[];
+  /** Answers use confirmed facts only (see docs/BUSINESS.md). */
+  faqs?: { q: string; a: string }[];
 };
 
 export const experiences: Experience[] = [
+  {
+    slug: "corporate-experiences",
+    protocolCode: "05 // CORPORATE",
+    protocolName: "CORPORATE PROTOCOL",
+    title: "Corporate Experiences",
+    icon: Building2,
+    blurb: "Stage entries for annual days, keynotes and offsites.",
+    body: [
+      "Open your annual day, awards night or conference with a full-size robot walking on stage. A trained performer is inside the suit, and our crew handles the entry, timing and safety.",
+      "After the stage moment, the robot walks the floor so every team can get photos. We plan the appearance around your agenda, venue and audience size.",
+      "Bookings start at 4 hours. Send your date, city and venue on WhatsApp and we reply with availability.",
+    ],
+    idealFor: ["Annual days", "Conferences & offsites", "Employee engagement", "Client events", "Awards nights", "Office launches"],
+    seoTitle: "Corporate Event Entertainment: Robot Stage Entry",
+    seoDescription:
+      "Book a full-size robot for your corporate annual day, conference or offsite. Stage entry, floor walkaround and team photos, from 4 hours, across India.",
+    keywords: [
+      "corporate event entertainment India",
+      "corporate event robot",
+      "annual day entertainment ideas",
+      "robot stage entry",
+      "conference entertainment India",
+      "employee engagement activity India",
+      "corporate event entertainment Chennai",
+    ],
+    faqs: [
+      {
+        q: "Can the robot make a stage entry at our annual day?",
+        a: "Yes. Stage entries are the most booked corporate format. The robot walks on at your cue, holds the moment for photos, then walks the floor.",
+      },
+      {
+        q: "What is the minimum booking?",
+        a: "Bookings start at 4 hours. You can also book 8 hours or multiple days for conferences and expos.",
+      },
+      {
+        q: "Do you travel outside Tamil Nadu?",
+        a: "Yes. We are based near Chennai and take bookings across India.",
+      },
+      {
+        q: "Can the appearance carry our company branding?",
+        a: "Yes. Branded moments are available on request. Tell us what you have in mind when you book.",
+      },
+      {
+        q: "Who is inside the robot?",
+        a: "A trained performer from our team, supported by crew who manage movement and set-up on the day.",
+      },
+    ],
+  },
   {
     slug: "robotic-character-appearances",
     protocolCode: "01 // PRESENCE",
@@ -27,9 +77,9 @@ export const experiences: Experience[] = [
       "Movement, timing, and staging are tuned specifically to your space.",
     ],
     idealFor: ["Venue openings", "Festivals & fairs", "Hotels & resorts", "Campus events"],
-    seoTitle: "Robotic Character Appearances | Robot Hire for Events",
+    seoTitle: "Robot Character Hire for Events in India",
     seoDescription:
-      "Deploy larger-than-life robotic character appearances for venues, launches and festivals across India.",
+      "Hire a full-size robot character for venue openings, festivals, hotels and campus events. A trained performer inside, booked across India.",
     keywords: ["robotic character appearance", "robot character for events", "robot mascot hire India"],
   },
   {
@@ -44,9 +94,9 @@ export const experiences: Experience[] = [
       "Sessions adapt smoothly from walk-around crowd energy to structured photo queues.",
     ],
     idealFor: ["Family & kids events", "Mall weekends", "College fests", "Private parties"],
-    seoTitle: "Robot Meet & Greet | Photo Sessions for Events",
+    seoTitle: "Robot Meet and Greet & Photo Sessions in India",
     seoDescription:
-      "Interactive robotic meet and greets with live audience engagement and photo opportunities across India.",
+      "Robot meet and greet sessions with photos, selfies and handshakes for family events, mall weekends and college fests across India.",
     keywords: ["robot meet and greet", "character meet and greet India", "robot photo opportunity"],
   },
   {
@@ -61,9 +111,9 @@ export const experiences: Experience[] = [
       "Custom timing and branded moments built around your campaign goals.",
     ],
     idealFor: ["Consumer brands", "Retail promotions", "Product launches", "Marketing agencies"],
-    seoTitle: "Brand Activations | Robot Characters for Launches",
+    seoTitle: "Robot Brand Activations & Product Launches in India",
     seoDescription:
-      "Character-led robotic brand activations that pull crowds, boost engagement and bring campaigns to life.",
+      "Robot brand activations for product launches, retail promotions and agency campaigns. Branded moments on request, booked across India.",
     keywords: ["brand activation robot", "experiential marketing India", "promotional robot characters"],
   },
   {
@@ -78,27 +128,10 @@ export const experiences: Experience[] = [
       "Designed for festive campaigns, weekend drives, and flagship mall promotions.",
     ],
     idealFor: ["Mall activations", "Festive campaigns", "Weekend footfall", "Retail launches"],
-    seoTitle: "Shopping Mall Experiences | Robot Characters for Malls",
+    seoTitle: "Robot Characters for Shopping Mall Events in India",
     seoDescription:
-      "Robotic experiences for shopping malls across India. Drive footfall, dwell time and shareable moments.",
+      "Robot characters for mall atriums, weekend footfall drives and festive campaigns. Walkaround, photos and stage entries across India.",
     keywords: ["mall events robot", "mall activation ideas India", "robot character for mall"],
-  },
-  {
-    slug: "corporate-experiences",
-    protocolCode: "05 // CORPORATE",
-    protocolName: "CORPORATE PROTOCOL",
-    title: "Corporate Experiences",
-    icon: Building2,
-    blurb: "Stage entries for annual days, keynotes and offsites.",
-    body: [
-      "Break the predictable corporate agenda with a high-impact robotic stage or floor reveal.",
-      "Engineered around your schedule, brand tone, and audience size.",
-    ],
-    idealFor: ["Annual days", "Conferences & offsites", "Employee engagement", "Client events"],
-    seoTitle: "Corporate Experiences | Robot Stage Entries",
-    seoDescription:
-      "Futuristic robotic character deployments for corporate annual days, conferences and employee engagement.",
-    keywords: ["corporate event entertainment robot", "annual day robot", "employee engagement activity India"],
   },
   {
     slug: "special-celebrations",
@@ -112,9 +145,9 @@ export const experiences: Experience[] = [
       "Paced seamlessly around your celebration timeline.",
     ],
     idealFor: ["Weddings & receptions", "Birthday milestones", "Private events", "Resort celebrations"],
-    seoTitle: "Special Celebrations | Robot Entries for Weddings",
+    seoTitle: "Robot Entry for Weddings & Birthday Parties in India",
     seoDescription:
-      "Robotic character appearances for weddings, birthdays and private celebrations across India.",
+      "Make a grand entry with a full-size robot at weddings, receptions and milestone birthdays. Photos for every guest, booked across India.",
     keywords: ["robot for wedding entry", "birthday party robot character", "futuristic wedding entertainment"],
   },
 ];

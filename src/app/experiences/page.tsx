@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 import { experiences } from "@/data/experiences";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Robotic Character Experiences & Brand Activations",
+  title: "Robot Hire Services for Events in India",
   description:
     "Robotic character appearances, meet and greets, brand activations, mall experiences, corporate events and celebrations by MASH VENTURES across India.",
   path: "/experiences",
