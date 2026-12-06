@@ -9,8 +9,10 @@ export type Character = {
   idealFor: string[];
   highlights: string[];
   available: boolean;
-  /** True when the unit has a licensed 3D model to show. */
+  /** True when the unit has a 3D model to show. */
   hasImage: boolean;
+  /** CC-BY-4.0 models must credit their creator on the site. */
+  modelCredit?: { title: string; author: string; authorUrl: string; source: string };
   seoTitle: string;
   seoDescription: string;
 };
@@ -31,6 +33,12 @@ export const characters: Character[] = [
     highlights: ["8 ft tall", "Walkaround and stage entry", "Photo and meet-and-greet sessions", "Branded moments on request"],
     available: true,
     hasImage: true,
+    modelCredit: {
+      title: "Bumblebee ROTF With Rig Mixamo",
+      author: "Pipogame",
+      authorUrl: "https://sketchfab.com/joseclaudio162001",
+      source: "https://sketchfab.com/3d-models/bumblebee-rotf-with-rig-mixamo-09c4321ef7ef467c963cb891400d8a7c",
+    },
     seoTitle: "8 ft Bumblebee Robot for Events in India",
     seoDescription:
       "Book Bumblebee, an 8 ft walkaround robot with a trained performer inside, for malls, launches, corporate stages and weddings across India.",
@@ -49,7 +57,13 @@ export const characters: Character[] = [
     idealFor: ["Corporate stages", "Product reveals", "Trade expos", "Flagship activations"],
     highlights: ["Stage entry and reveals", "Photo and meet-and-greet sessions", "Pairs with Bumblebee"],
     available: true,
-    hasImage: false,
+    hasImage: true,
+    modelCredit: {
+      title: "Optimus prime Tf2",
+      author: "bumblebee (bendy3348)",
+      authorUrl: "https://sketchfab.com/bendy3348",
+      source: "https://sketchfab.com/3d-models/optimus-prime-tf2-2b91f3996282418a9da18a6a51740809",
+    },
     seoTitle: "Optimus Prime Robot for Events in India | Unit 002",
     seoDescription:
       "Book Optimus Prime, a robot character with a trained performer inside, for corporate stages, launches and college fests across India.",
@@ -67,7 +81,8 @@ export const characters: Character[] = [
     idealFor: ["Atrium centrepieces", "Mega launches", "Exhibitions", "Festival openers"],
     highlights: ["Heavy-armour silhouette", "High-impact scale", "Built for arenas & atriums"],
     available: false,
-    hasImage: false,
+    // Model added 2026-12-07; creator and source link still to confirm (owner has emailed creators).
+    hasImage: true,
     seoTitle: "003 (Megatron) | In Development",
     seoDescription: "Unit 003 (Megatron) by MASH VENTURES — heavy-armour robotic spectacle under development.",
   },
@@ -82,7 +97,13 @@ export const characters: Character[] = [
     idealFor: [],
     highlights: [],
     available: false,
-    hasImage: false,
+    hasImage: true,
+    modelCredit: {
+      title: "iron man-hulk buster",
+      author: "Ganesh.Thapaliya",
+      authorUrl: "https://sketchfab.com/Ganesh.Thapaliya",
+      source: "https://sketchfab.com/3d-models/iron-man-hulk-buster-9ed9c898bf824cae897afd1b6fdd5b1c",
+    },
     seoTitle: "004 (Hulkbuster) | In Development",
     seoDescription: "Unit 004 (Hulkbuster) by MASH VENTURES, a heavy-armour robot in design.",
   },

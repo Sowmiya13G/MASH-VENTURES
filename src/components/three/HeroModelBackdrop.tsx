@@ -5,6 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { BumblebeeDetailedModel } from "./BumblebeeDetailedModel";
+import { FleetModel, MODEL_URLS } from "./FleetModel";
 
 /** Slow showcase turntable with a gentle pointer-led tilt. Frame-rate independent, delta clamped. */
 function Turntable({ spin, children }: { spin: boolean; children: React.ReactNode }) {
@@ -35,7 +36,13 @@ function Turntable({ spin, children }: { spin: boolean; children: React.ReactNod
  * Non-interactive (pointer events pass through to the text and buttons); the pointer is read
  * from the document so the tilt still follows the cursor. Stops rendering offscreen or in a hidden tab.
  */
-export default function HeroModelBackdrop({ distance = 9.6 }: { distance?: number }) {
+export default function HeroModelBackdrop({
+  distance = 9.6,
+  slug = "bumblebee",
+}: {
+  distance?: number;
+  slug?: string;
+}) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [onScreen, setOnScreen] = useState(true);
   const [tabHidden, setTabHidden] = useState(false);
@@ -89,7 +96,11 @@ export default function HeroModelBackdrop({ distance = 9.6 }: { distance?: numbe
 
           <Suspense fallback={null}>
             <Turntable spin={spin}>
-              <BumblebeeDetailedModel targetHeight={3.6} floorY={-1.8} trackPointer={false} />
+              {MODEL_URLS[slug] ? (
+                <FleetModel url={MODEL_URLS[slug]} targetHeight={3.6} floorY={-1.8} />
+              ) : (
+                <BumblebeeDetailedModel targetHeight={3.6} floorY={-1.8} trackPointer={false} />
+              )}
             </Turntable>
             <ContactShadows position={[0, -1.8, 0]} opacity={0.55} scale={7} blur={2.6} far={3} frames={1} />
           </Suspense>

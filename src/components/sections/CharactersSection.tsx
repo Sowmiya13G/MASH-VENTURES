@@ -37,12 +37,12 @@ export default function CharactersSection({ asPage = false }: { asPage?: boolean
                 <div className="relative aspect-[4/5] overflow-hidden bg-[#08090b]">
                   <UnitIllustration
                     unitId={c.unitId}
-                    note={c.hasImage ? "LIVE IN 3D" : c.available ? "LIVE" : "IN DESIGN"}
+                    note={c.available ? (c.hasImage ? "LIVE IN 3D" : "LIVE") : c.hasImage ? "WORKSHOP / 3D" : "IN DESIGN"}
                     figure={!c.hasImage}
-                    label={c.hasImage ? `Unit ${c.unitId} turning in 3D` : `Drawing of unit ${c.unitId}${c.available ? "" : ", in development"}`}
+                    label={c.hasImage ? `Unit ${c.unitId} turning in 3D${c.available ? "" : ", in development"}` : `Drawing of unit ${c.unitId}${c.available ? "" : ", in development"}`}
                     className={`p-4 transition-colors duration-500 ${c.available ? "group-hover:text-white" : "opacity-80"}`}
                   />
-                  {c.hasImage && <FleetCardModel />}
+                  {c.hasImage && <FleetCardModel slug={c.slug} />}
                 </div>
                 <div className="flex flex-1 items-start justify-between gap-3 p-5">
                   <div>

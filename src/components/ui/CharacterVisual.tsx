@@ -13,7 +13,7 @@ export default function CharacterVisual({ character }: { character: Character })
         <UnitIllustration
           unitId={character.unitId}
           figure={!character.hasImage}
-          note={character.hasImage ? "LIVE IN 3D" : character.available ? "FRONT ELEVATION" : "IN DESIGN"}
+          note={character.hasImage ? (character.available ? "LIVE IN 3D" : "WORKSHOP / 3D") : character.available ? "FRONT ELEVATION" : "IN DESIGN"}
           label={
             character.hasImage
               ? `Unit ${character.unitId} turning in 3D`
@@ -21,7 +21,7 @@ export default function CharacterVisual({ character }: { character: Character })
           }
         />
       </div>
-      {character.hasImage && <FleetCardModel />}
+      {character.hasImage && <FleetCardModel slug={character.slug} />}
     </div>
   );
 }

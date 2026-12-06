@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import CharactersSection from "@/components/sections/CharactersSection";
 import JsonLd from "@/components/ui/JsonLd";
 import { container } from "@/components/ui/styles";
-import { availableCharacters } from "@/data/characters";
+import { availableCharacters, characters } from "@/data/characters";
 import { breadcrumbJsonLd, buildMetadata, itemListJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -30,6 +30,34 @@ export default function CharactersPage() {
         </div>
       </header>
       <CharactersSection asPage />
+
+      {/* CC-BY-4.0 attribution for the 3D models shown above */}
+      <section aria-label="3D model credits" className="bg-[#0a0a0c] pb-16">
+        <div className={`${container} border-t border-white/10 pt-6`}>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-chrome/40">3D model credits</p>
+          <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-chrome/45">
+            {characters
+              .filter((c) => c.modelCredit)
+              .map((c) => (
+                <li key={c.slug}>
+                  {c.name}:{" "}
+                  <a href={c.modelCredit!.source} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                    &ldquo;{c.modelCredit!.title}&rdquo;
+                  </a>{" "}
+                  by{" "}
+                  <a href={c.modelCredit!.authorUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                    {c.modelCredit!.author}
+                  </a>
+                  , licensed under{" "}
+                  <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license" className="underline underline-offset-2 hover:text-white">
+                    CC BY 4.0
+                  </a>
+                  . Optimised for the web.
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
       <JsonLd
         data={[
           breadcrumbJsonLd([
