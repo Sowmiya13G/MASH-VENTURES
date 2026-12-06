@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { NAV_LINKS, SITE, whatsappLink } from "@/lib/site";
@@ -9,8 +10,24 @@ import { InstagramGlyph, LinkedInGlyph, WhatsAppGlyph } from "@/components/ui/Br
 const head = "font-mono text-[11px] uppercase tracking-[0.2em] text-chrome/40";
 const linkCls =
   "inline-flex min-h-9 items-center text-sm text-chrome/65 transition-colors duration-300 hover:text-white";
+// Hover: a short red rule draws in and the label slides over to make room.
+function Label({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-1/2 h-px w-3 origin-left scale-x-0 bg-mash-red transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+      />
+      <span className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5 group-focus-visible:translate-x-5">
+        {children}
+      </span>
+    </>
+  );
+}
+const navLink = `group relative ${linkCls}`;
+
 const social =
-  "grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chrome/70 transition-colors duration-300 hover:border-white/50 hover:text-white";
+  "grid h-11 w-11 place-items-center rounded-full border border-white/15 text-chrome/70 transition-[transform,color,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:border-white/50 hover:text-white";
 
 export default function Footer() {
   const wa = whatsappLink();
@@ -77,11 +94,11 @@ export default function Footer() {
           <div className="grid grid-cols-[0.8fr_1.2fr] gap-6 md:col-span-7 md:grid-cols-[1fr_1.6fr]">
             <nav aria-label="Footer">
               <h2 className={head}>Pages</h2>
-              <ul className="mt-3">
+              <ul data-reveal="up" className="mt-3">
                 {NAV_LINKS.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className={linkCls}>
-                      {l.label}
+                    <Link href={l.href} className={navLink}>
+                      <Label>{l.label}</Label>
                     </Link>
                   </li>
                 ))}
@@ -89,11 +106,11 @@ export default function Footer() {
             </nav>
             <nav aria-label="Services">
               <h2 className={head}>Services</h2>
-              <ul className="mt-3">
+              <ul data-reveal="up" className="mt-3">
                 {experiences.map((e) => (
                   <li key={e.slug}>
-                    <Link href={`/experiences/${e.slug}`} className={`${linkCls} py-1 leading-snug`}>
-                      {e.title}
+                    <Link href={`/experiences/${e.slug}`} className={`${navLink} py-1 leading-snug`}>
+                      <Label>{e.title}</Label>
                     </Link>
                   </li>
                 ))}
@@ -102,18 +119,8 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Wordmark */}
-        <div aria-hidden="true" className="select-none overflow-hidden border-t border-white/10 pt-6">
-          <span
-            data-chars
-            className="h-display block whitespace-nowrap text-center text-[23vw] leading-[0.8] text-transparent [-webkit-text-stroke:1px_rgb(255_255_255/0.12)] lg:text-[21vw] 2xl:text-[19rem]"
-          >
-            MASH
-          </span>
-        </div>
-
         {/* Base */}
-        <div className="mt-6 flex flex-col gap-3 pr-16 text-xs text-chrome/45 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-6 pr-16 text-xs text-chrome/45 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
           <span>
             © {new Date().getFullYear()} {SITE.name}. Booking across India.
           </span>

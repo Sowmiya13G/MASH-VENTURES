@@ -17,11 +17,12 @@ export default function BookingSection({ defaultCharacter = "", defaultExperienc
   const wa = whatsappLink();
   const Heading = asPage ? "h1" : "h2";
 
+  // Brand colours so each channel is recognisable at a glance.
   const channels = [
-    { label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, icon: <Mail size={18} aria-hidden="true" />, ext: false },
-    { label: "Instagram", value: "@mashventures", href: SITE.instagram, icon: <InstagramGlyph className="h-[18px] w-[18px]" />, ext: true },
-    { label: "LinkedIn", value: "MASH VENTURES", href: SITE.linkedin, icon: <LinkedInGlyph className="h-[18px] w-[18px]" />, ext: true },
-    { label: "Studio", value: "Alathur, Kanchipuram", href: SITE.mapsUrl, icon: <MapPin size={18} aria-hidden="true" />, ext: true },
+    { label: "Email", value: SITE.email, href: `mailto:${SITE.email}`, icon: <Mail size={18} aria-hidden="true" />, ext: false, tone: "bg-[#EA4335]" },
+    { label: "Instagram", value: "@mashventures", href: SITE.instagram, icon: <InstagramGlyph className="h-[18px] w-[18px]" />, ext: true, tone: "bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]" },
+    { label: "LinkedIn", value: "MASH VENTURES", href: SITE.linkedin, icon: <LinkedInGlyph className="h-[18px] w-[18px]" />, ext: true, tone: "bg-[#0A66C2]" },
+    { label: "Studio", value: "Alathur, Kanchipuram", href: SITE.mapsUrl, icon: <MapPin size={18} aria-hidden="true" />, ext: true, tone: "bg-[#34A853]" },
   ];
 
   return (
@@ -73,7 +74,7 @@ export default function BookingSection({ defaultCharacter = "", defaultExperienc
                     rel={c.ext ? "noopener noreferrer" : undefined}
                     className="group flex min-h-20 items-center gap-4 p-5 transition-colors duration-300 hover:bg-white/[0.03]"
                   >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 text-chrome/70 transition-colors duration-300 group-hover:border-white/30 group-hover:text-white">
+                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110 ${c.tone}`}>
                       {c.icon}
                     </span>
                     <span className="min-w-0 flex-1">
