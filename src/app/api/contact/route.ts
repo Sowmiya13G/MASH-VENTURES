@@ -56,7 +56,7 @@ async function sendResendEmail({ to, subject, html, replyTo }: MailPayload): Pro
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL ||
     process.env.ENQUIRY_FROM_EMAIL ||
-    "MASH VENTURES <onboarding@resend.dev>";
+    "MASH VENTURES <bookings@mail.mashventures.in>";
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -256,7 +256,7 @@ export async function POST(req: Request) {
   });
 
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || process.env.ENQUIRY_TO_EMAIL;
+  const toEmail = process.env.CONTACT_TO_EMAIL || process.env.ENQUIRY_TO_EMAIL || "mashventuresindia@gmail.com";
 
   // In development without API keys, simulate successful submission for developer testing
   if (!apiKey || !toEmail) {
@@ -281,11 +281,14 @@ export async function POST(req: Request) {
       replyTo: data.email,
     });
 
-    // 2. Send customer confirmation receipt asynchronously
-    sendResendEmail({
+    // 2. Customer confirmation. Awaited because serverless runtimes can stop
+    // un-awaited work after the response; a failure here never fails the enquiry.
+    // Replies go to the team inbox (the sending subdomain has no mailbox).
+    await sendResendEmail({
       to: data.email,
       subject: "We received your MASH VENTURES enquiry",
       html: customerEmailHtml(data),
+      replyTo: toEmail,
     }).catch((err) => {
       console.error("[contact] Customer confirmation receipt delivery failed:", err);
     });
