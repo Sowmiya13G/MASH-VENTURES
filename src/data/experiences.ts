@@ -1,4 +1,4 @@
-import { Building2, GraduationCap, Megaphone, PartyPopper, Sparkles, Store, Users, type LucideIcon } from "lucide-react";
+import { Building2, GraduationCap, Mail, Megaphone, PartyPopper, QrCode, Sparkles, Store, Users, type LucideIcon } from "lucide-react";
 
 export type Experience = {
   slug: string;
@@ -177,6 +177,40 @@ export const experiences: Experience[] = [
     seoDescription:
       "Make a grand entry with a full-size robot at weddings, receptions and milestone birthdays. Photos for every guest, booked across India.",
     keywords: ["robot for wedding entry", "birthday party robot character", "futuristic wedding entertainment"],
+  },
+  {
+    slug: "qr-registrations",
+    protocolCode: "07 // CHECK-IN",
+    protocolName: "QR REGISTRATION PROTOCOL",
+    title: "QR Registrations",
+    icon: QrCode,
+    blurb: "Fast QR-based guest check-in and event registration flows.",
+    body: [
+      "Streamline guest arrivals with custom QR registration and instant check-in at your venue.",
+      "Built for corporate events, college fests, and brand activations to eliminate queues and track attendance smoothly.",
+    ],
+    idealFor: ["Corporate conferences", "College fests", "Brand activations", "VIP check-ins"],
+    seoTitle: "QR Registrations & Event Check-In Solutions",
+    seoDescription:
+      "Fast QR-based event registration and guest check-in systems for corporate events, college fests, and brand activations.",
+    keywords: ["QR registrations", "event QR check-in", "digital event registration India"],
+  },
+  {
+    slug: "edm-designing-for-registrations",
+    protocolCode: "08 // OUTREACH",
+    protocolName: "EDM DESIGN PROTOCOL",
+    title: "EDM Designing for Registrations",
+    icon: Mail,
+    blurb: "High-converting emailers designed to drive event sign-ups.",
+    body: [
+      "Custom-designed Electronic Direct Mail (EDM) campaigns tailored to boost your event registrations and guest turnout.",
+      "Clean, responsive layouts with clear calls-to-action that pair seamlessly with your QR registration flow.",
+    ],
+    idealFor: ["Corporate invites", "Event launches", "Delegate outreach", "Registration campaigns"],
+    seoTitle: "EDM Designing for Event Registrations",
+    seoDescription:
+      "Custom EDM emailer design for event registrations, corporate invites, and delegate outreach campaigns.",
+    keywords: ["EDM designing for registrations", "event emailer design", "registration EDM India"],
   },
 ];
 
