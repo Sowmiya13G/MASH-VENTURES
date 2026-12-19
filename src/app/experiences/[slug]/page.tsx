@@ -89,19 +89,50 @@ export default async function ExperiencePage({ params }: { params: Promise<Param
               </div>
             </div>
 
-            {/* The unit you get for this service */}
-            <figure className="relative">
-              <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#08090b] sm:aspect-[5/4] lg:aspect-[4/5] ${sheet}`}>
-                <CharacterVisual character={flagship} />
-                <div aria-hidden="true" data-wipe className="pointer-events-none absolute inset-0 z-20 origin-top scale-y-0 bg-[#0a0a0c]" />
-              </div>
-              <figcaption className="mt-4 flex items-center justify-between gap-4 text-sm text-chrome/60">
-                <span>Performed by unit {flagship.unitId}</span>
-                <Link href={`/characters/${flagship.slug}`} className="link-arrow min-h-11">
-                  Meet {flagship.displayName} <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              </figcaption>
-            </figure>
+            {/* The unit or showcase video for this service */}
+            {e.showcaseVideo ? (
+              <figure className="relative">
+                <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-[#08090b]">
+                  {e.showcaseVideo.src ? (
+                    <video
+                      src={e.showcaseVideo.src}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${e.showcaseVideo.youtubeId}?autoplay=1&mute=1&controls=0&loop=1&playlist=${e.showcaseVideo.youtubeId}&start=${e.showcaseVideo.start ?? 0}&end=${e.showcaseVideo.end ?? 20}&playsinline=1&rel=0&modestbranding=1`}
+                      title={`${e.title} showcase video`}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="pointer-events-none h-full w-full scale-[1.02] border-0"
+                    />
+                  )}
+                </div>
+                {e.showcaseVideo.caption && (
+                  <figcaption className="mt-4 text-sm text-chrome/60">
+                    {e.showcaseVideo.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ) : (
+              <figure className="relative">
+                <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl border border-white/10 bg-[#08090b] sm:aspect-[5/4] lg:aspect-[4/5] ${sheet}`}>
+                  <CharacterVisual character={flagship} />
+                  <div aria-hidden="true" data-wipe className="pointer-events-none absolute inset-0 z-20 origin-top scale-y-0 bg-[#0a0a0c]" />
+                </div>
+                <figcaption className="mt-4 flex items-center justify-between gap-4 text-sm text-chrome/60">
+                  <span>Performed by unit {flagship.unitId}</span>
+                  <Link href={`/characters/${flagship.slug}`} className="link-arrow min-h-11">
+                    Meet {flagship.displayName} <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                </figcaption>
+              </figure>
+            )}
           </div>
         </section>
 

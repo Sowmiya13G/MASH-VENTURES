@@ -14,6 +14,13 @@ export type Experience = {
   keywords: string[];
   /** Answers use confirmed facts only (see docs/BUSINESS.md). */
   faqs?: { q: string; a: string }[];
+  showcaseVideo?: {
+    src?: string;
+    youtubeId?: string;
+    start?: number;
+    end?: number;
+    caption?: string;
+  };
 };
 
 export const experiences: Experience[] = [
@@ -194,6 +201,12 @@ export const experiences: Experience[] = [
     seoDescription:
       "Fast QR-based event registration and guest check-in systems for corporate events, college fests, and brand activations.",
     keywords: ["QR registrations", "event QR check-in", "digital event registration India"],
+    showcaseVideo: {
+      youtubeId: "XafOGXHjpe8",
+      start: 0,
+      end: 20,
+      caption: "QR Registration & Check-in Showcase (20s)",
+    },
   },
   {
     slug: "edm-designing-for-registrations",
