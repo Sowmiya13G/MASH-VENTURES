@@ -202,9 +202,7 @@ export const experiences: Experience[] = [
       "Fast QR-based event registration and guest check-in systems for corporate events, college fests, and brand activations.",
     keywords: ["QR registrations", "event QR check-in", "digital event registration India"],
     showcaseVideo: {
-      youtubeId: "XafOGXHjpe8",
-      start: 0,
-      end: 20,
+      src: "/QR-video.mp4",
       caption: "QR Registration & Check-in Showcase (20s)",
     },
   },
