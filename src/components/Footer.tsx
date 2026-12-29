@@ -74,7 +74,7 @@ export default function Footer() {
               <li>
                 <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${linkCls} gap-2.5`}>
                   <MapPin size={15} aria-hidden="true" className="shrink-0 text-chrome/40" />
-                  Alathur, Kanchipuram
+                  Alathur, Kanchipuram · Near Chennai
                 </a>
               </li>
             </ul>
@@ -122,7 +122,7 @@ export default function Footer() {
         {/* Base */}
         <div className="flex flex-col gap-3 border-t border-white/10 pt-6 pr-16 text-xs text-chrome/45 sm:flex-row sm:items-center sm:justify-between sm:pr-20">
           <span>
-            © {new Date().getFullYear()} {SITE.name}. Booking across India.
+            © {new Date().getFullYear()} {SITE.name} (mashventures.in). Chennai &amp; across India.
           </span>
           <a href="#main" className="group inline-flex min-h-10 items-center gap-2 hover:text-white">
             Back to top
