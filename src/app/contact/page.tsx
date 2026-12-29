@@ -5,10 +5,11 @@ import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Book a Robot | Contact MASH VENTURES",
+  title: "Book a Robot | Contact MASH VENTURES Chennai",
   description:
-    "Book a MASH VENTURES robot character on WhatsApp, email, LinkedIn or Instagram. Based in Alathur, Kanchipuram, performing across India.",
+    "Book a MASH VENTURES robot character on WhatsApp, email, LinkedIn or Instagram. Based in Alathur, Kanchipuram near Chennai, performing across India.",
   path: "/contact",
+  keywords: ["Contact MASH VENTURES", "MASH VENTURES Chennai", "Book robot Chennai"],
 });
 
 export default function ContactPage() {
