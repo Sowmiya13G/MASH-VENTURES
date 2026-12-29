@@ -1,35 +1,108 @@
+
 import type { MetadataRoute } from "next";
+
 import { SITE } from "@/lib/site";
 import { availableCharacters } from "@/data/characters";
 import { experiences } from "@/data/experiences";
 
-type Entry = MetadataRoute.Sitemap[number];
+type SitemapEntry = MetadataRoute.Sitemap[number];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  // A fixed, honest date: search engines learn to ignore sitemaps that claim every page changes on every build.
-  const lastModified = new Date(SITE.contentUpdated);
+const SITE_URL = SITE.url.replace(/\/+$/, "");
 
-  const entry = (
-    path: string,
-    priority: number,
-    changeFrequency: Entry["changeFrequency"],
-    images?: string[],
-  ): Entry => ({
-    url: `${SITE.url}${path === "/" ? "" : path}`,
-    lastModified,
+// Use a genuine content update date.
+// Do not silently replace an invalid date with today's date.
+const parsedDate = new Date(SITE.contentUpdated);
+
+const LAST_MODIFIED =
+  Number.isNaN(parsedDate.getTime())
+    ? undefined
+    : parsedDate;
+
+function createEntry(
+  path: string,
+  priority: number,
+  changeFrequency: SitemapEntry["changeFrequency"],
+  images?: string[],
+): SitemapEntry {
+  const normalizedPath =
+    path === "/" ? "/" : `/${path.replace(/^\/+/, "")}`;
+
+  return {
+    url: `${SITE_URL}${normalizedPath}`,
+
+    ...(LAST_MODIFIED
+      ? { lastModified: LAST_MODIFIED }
+      : {}),
+
     changeFrequency,
     priority,
-    ...(images?.length ? { images: images.map((img) => `${SITE.url}${img}`) } : {}),
-  });
 
+    ...(images?.length
+      ? {
+          images: images.map(
+            (image) =>
+              `${SITE_URL}/${image.replace(/^\/+/, "")}`
+          ),
+        }
+      : {}),
+  };
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    entry("/", 1, "weekly", ["/mash-ventures-banner.jpg"]),
-    entry("/characters", 0.9, "weekly"),
-    ...availableCharacters.map((c) => entry(`/characters/${c.slug}`, 0.8, "monthly")),
-    entry("/experiences", 0.9, "weekly", ["/event-mall.jpg"]),
-    // Corporate is the lead service, so it gets a higher priority.
-    ...experiences.map((e) => entry(`/experiences/${e.slug}`, e.slug === "corporate-experiences" ? 0.9 : 0.8, "monthly")),
-    entry("/about", 0.6, "monthly", ["/founder-portrait.jpg"]),
-    entry("/contact", 0.7, "monthly"),
+    // Homepage
+    createEntry(
+      "/",
+      1,
+      "weekly",
+      ["/mash-ventures-banner.jpg"]
+    ),
+
+    // Characters
+    createEntry(
+      "/characters",
+      0.9,
+      "weekly"
+    ),
+
+    ...availableCharacters.map((character) =>
+      createEntry(
+        `/characters/${character.slug}`,
+        0.8,
+        "monthly"
+      )
+    ),
+
+    // Experiences
+    createEntry(
+      "/experiences",
+      0.9,
+      "weekly",
+      ["/event-mall.jpg"]
+    ),
+
+    ...experiences.map((experience) =>
+      createEntry(
+        `/experiences/${experience.slug}`,
+        experience.slug === "corporate-experiences"
+          ? 0.9
+          : 0.8,
+        "monthly"
+      )
+    ),
+
+    // Company pages
+    createEntry(
+      "/about",
+      0.6,
+      "monthly",
+      ["/founder-portrait.jpg"]
+    ),
+
+    createEntry(
+      "/contact",
+      0.7,
+      "monthly"
+    ),
   ];
 }
