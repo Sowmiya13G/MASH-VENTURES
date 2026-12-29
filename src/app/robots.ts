@@ -1,32 +1,36 @@
+
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const isPreview =
-    process.env.VERCEL_ENV === "preview" ||
-    (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production");
+  const vercelEnv = process.env.VERCEL_ENV;
+
+  // Protect preview deployments from search indexing.
+  // For non-Vercel deployments, fall back to NODE_ENV.
+  const isProduction =
+    vercelEnv !== undefined
+      ? vercelEnv === "production"
+      : process.env.NODE_ENV === "production";
+
+  if (!isProduction) {
+    return {
+      rules: {
+        userAgent: "*",
+        disallow: "/",
+      },
+    };
+  }
 
   return {
-    rules: isPreview
-      ? [
-          {
-            userAgent: "*",
-            disallow: "/",
-          },
-        ]
-      : [
-          {
-            userAgent: "*",
-            allow: "/",
-            disallow: ["/api/", "/admin/"],
-          },
-          {
-            userAgent: "Googlebot",
-            allow: "/",
-            disallow: ["/api/"],
-          },
-        ],
-    sitemap: `${SITE.url}/sitemap.xml`,
-    host: SITE.url,
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: [
+        "/api/",
+        "/admin/",
+      ],
+    },
+
+    sitemap: `${SITE.url.replace(/\/+$/, "")}/sitemap.xml`,
   };
 }
