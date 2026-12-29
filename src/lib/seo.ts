@@ -11,7 +11,13 @@ type PageSeo = {
 };
 
 const DEFAULT_KEYWORDS = [
+  "MASH VENTURES",
+  "mashventures",
+  "MASH VENTURES Chennai",
+  "MASH VENTURES India",
+  "MASH VENTURES Kanchipuram",
   "robotic character experiences",
+  "robot characters for events Chennai",
   "robot characters for events India",
   "robotic mascots hire",
   "brand activation robots",
@@ -19,7 +25,6 @@ const DEFAULT_KEYWORDS = [
   "product launch entertainment",
   "corporate event robot entertainment",
   "animatronic robots India",
-  "MASH VENTURES",
   "transforming robot experiences",
 ];
 
@@ -83,6 +88,7 @@ export function organizationJsonLd() {
     "@type": ["Organization", "EntertainmentBusiness"],
     "@id": `${SITE.url}/#organization`,
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     legalName: "MASH VENTURES",
     url: SITE.url,
     logo: {
@@ -104,10 +110,16 @@ export function organizationJsonLd() {
     },
     hasMap: SITE.mapsUrl,
     email: SITE.email,
-    areaServed: { "@type": "Country", name: "India" },
+    areaServed: [
+      { "@type": "City", name: "Chennai" },
+      { "@type": "City", name: "Kanchipuram" },
+      { "@type": "AdministrativeArea", name: "Tamil Nadu" },
+      { "@type": "Country", name: "India" },
+    ],
     knowsAbout: [
       "Corporate event entertainment",
       "Robot characters for events",
+      "Robotic character appearances in Chennai",
       "Brand activations",
       "Mall activations",
       "Wedding entertainment",
@@ -132,6 +144,7 @@ export function websiteJsonLd() {
     "@id": `${SITE.url}/#website`,
     url: SITE.url,
     name: SITE.name,
+    alternateName: SITE.alternateNames,
     description: SITE.description,
     inLanguage: "en-IN",
     publisher: { "@id": `${SITE.url}/#organization` },
