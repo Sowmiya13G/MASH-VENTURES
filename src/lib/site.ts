@@ -14,6 +14,7 @@ const resolveSiteUrl = (): string => {
 export const SITE = {
   name: "MASH VENTURES",
   shortName: "MASH",
+  alternateNames: ["MASHVENTURES", "Mash Ventures", "Mash Ventures Chennai", "MASH VENTURES India"],
   url: resolveSiteUrl(),
   taglinePrimary: "Engineered to Impress.",
   taglineSecondary: "Bring Your Brand to Life.",
@@ -31,11 +32,13 @@ export const SITE = {
   shortAddress: "Alathur, Kanchipuram · Tamil Nadu 603110",
   gaId: process.env.NEXT_PUBLIC_GA_ID ?? "",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "",
+  bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION ?? "",
   country: "IN",
   city: "Kanchipuram",
+  nearbyCity: "Chennai",
   region: "Tamil Nadu",
   postalCode: "603110",
-  contentUpdated: "2026-12-01",
+  contentUpdated: "2026-12-29",
   heroVideo: null as string | null,
   heroPoster: null as string | null,
 };
