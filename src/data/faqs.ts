@@ -1,7 +1,7 @@
 export const faqs = [
   {
     q: "What is MASH VENTURES?",
-    a: "MASH VENTURES deploys larger-than-life robotic characters for malls, brand activations, corporate events and milestone celebrations across India.",
+    a: "MASH VENTURES (mashventures.in) is a robotic entertainment studio based near Chennai in Alathur, Kanchipuram, deploying larger-than-life 8 ft robotic characters for malls, brand activations, corporate events and milestone celebrations across India.",
   },
   {
     q: "Do you organise complete events?",
