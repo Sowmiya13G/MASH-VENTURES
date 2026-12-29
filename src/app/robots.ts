@@ -34,3 +34,4 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: `${SITE.url.replace(/\/+$/, "")}/sitemap.xml`,
   };
 }
+
