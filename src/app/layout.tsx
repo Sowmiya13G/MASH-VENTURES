@@ -26,13 +26,17 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "Robot Characters for Events in India | MASH VENTURES",
+    default: "MASH VENTURES | Robot Characters for Events in Chennai & India",
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
   applicationName: SITE.name,
   keywords: [
+    "MASH VENTURES",
+    "mashventures",
+    "MASH VENTURES Chennai",
     "robotic character experiences",
+    "robot characters for events Chennai",
     "robot characters for events India",
     "robot mascot hire",
     "brand activation India",
@@ -41,7 +45,6 @@ export const metadata: Metadata = {
     "corporate event robot",
     "wedding robot entertainment",
     "experiential marketing India",
-    "MASH VENTURES",
   ],
   authors: [{ name: SITE.name }],
   creator: SITE.name,
@@ -59,7 +62,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE.url,
     siteName: SITE.name,
-    title: "MASH VENTURES | Robotic Character Experiences in India",
+    title: "MASH VENTURES | Robot Characters for Events in Chennai & India",
     description: SITE.description,
     images: [
       {
@@ -80,11 +83,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MASH VENTURES | Robotic Character Experiences in India",
+    title: "MASH VENTURES | Robot Characters for Events in Chennai & India",
     description: SITE.description,
     images: ["/mash-ventures-banner.jpg"],
   },
-  ...(SITE.gscVerification ? { verification: { google: SITE.gscVerification } } : {}),
+  ...(SITE.gscVerification || SITE.bingVerification
+    ? {
+        verification: {
+          ...(SITE.gscVerification ? { google: SITE.gscVerification } : {}),
+          ...(SITE.bingVerification ? { other: { "msvalidate.01": SITE.bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
