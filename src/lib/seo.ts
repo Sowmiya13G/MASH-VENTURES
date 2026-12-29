@@ -12,10 +12,14 @@ type PageSeo = {
 
 const DEFAULT_KEYWORDS = [
   "MASH VENTURES",
+  "Mash Ventures",
   "mashventures",
+  "mashventures.in",
   "MASH VENTURES Chennai",
+  "mashventures chennai",
   "MASH VENTURES India",
   "MASH VENTURES Kanchipuram",
+  "MASH VENTURES Tamil Nadu",
   "robotic character experiences",
   "robot characters for events Chennai",
   "robot characters for events India",
