@@ -14,7 +14,16 @@ const resolveSiteUrl = (): string => {
 export const SITE = {
   name: "MASH VENTURES",
   shortName: "MASH",
-  alternateNames: ["MASHVENTURES", "Mash Ventures", "Mash Ventures Chennai", "MASH VENTURES India"],
+  alternateNames: [
+    "MASHVENTURES",
+    "Mash Ventures",
+    "mashventures.in",
+    "Mash Ventures Chennai",
+    "mashventures chennai",
+    "MASH VENTURES Kanchipuram",
+    "MASH VENTURES Tamil Nadu",
+    "MASH VENTURES India",
+  ],
   url: resolveSiteUrl(),
   taglinePrimary: "Engineered to Impress.",
   taglineSecondary: "Bring Your Brand to Life.",
