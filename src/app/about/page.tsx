@@ -11,10 +11,11 @@ import { SITE, whatsappLink } from "@/lib/site";
 import { breadcrumbJsonLd, buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "About MASH VENTURES | Robotic Entertainment Studio",
+  title: "About MASH VENTURES | Robotic Entertainment Studio near Chennai",
   description:
-    "MASH VENTURES puts full-size robot characters on venue floors across India: malls, brand activations, corporate events and celebrations.",
+    "MASH VENTURES (mashventures.in) is a robotic entertainment studio based in Alathur, Kanchipuram near Chennai, putting full-size robot characters on venue floors across India.",
   path: "/about",
+  keywords: ["About MASH VENTURES", "MASH VENTURES Chennai", "mashventures"],
 });
 
 const live = characters.filter((c) => c.available).length;
