@@ -94,6 +94,7 @@ export function organizationJsonLd() {
     name: SITE.name,
     alternateName: SITE.alternateNames,
     legalName: "MASH VENTURES",
+    telephone: "+91 90034 90627",
     url: SITE.url,
     logo: {
       "@type": "ImageObject",
