@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { SITE, absoluteUrl, sameAsLinks } from "./site";
 
@@ -10,43 +11,34 @@ type PageSeo = {
   noindex?: boolean;
 };
 
-const DEFAULT_KEYWORDS = [
-  "MASH VENTURES",
-  "Mash Ventures",
-  "mashventures",
-  "mashventures.in",
-  "MASH VENTURES Chennai",
-  "mashventures chennai",
-  "MASH VENTURES India",
-  "MASH VENTURES Kanchipuram",
-  "MASH VENTURES Tamil Nadu",
-  "robotic character experiences",
-  "robot characters for events Chennai",
-  "robot characters for events India",
-  "robotic mascots hire",
-  "brand activation robots",
-  "mall activation robot India",
-  "product launch entertainment",
-  "corporate event robot entertainment",
-  "animatronic robots India",
-  "transforming robot experiences",
-];
-
 /** Builds consistent per-page metadata: canonical, Open Graph and Twitter. */
-export function buildMetadata({ title, description, path, image, keywords, noindex }: PageSeo): Metadata {
+export function buildMetadata({
+  title,
+  description,
+  path,
+  image,
+  keywords,
+  noindex,
+}: PageSeo): Metadata {
   const url = absoluteUrl(path);
   const ogImage = image ?? "/mash-ventures-banner.jpg";
-  const fullTitle = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+  const fullTitle = title.includes(SITE.name)
+    ? title
+    : `${title} | ${SITE.name}`;
 
   return {
     metadataBase: new URL(SITE.url),
-    // absolute: the brand is already appended here, so skip the layout's "%s | brand" template
+
     title: { absolute: fullTitle },
     description,
-    keywords: keywords ? [...keywords, ...DEFAULT_KEYWORDS] : DEFAULT_KEYWORDS,
+
+    // Use page-specific keywords only when provided.
+    ...(keywords?.length ? { keywords } : {}),
+
     alternates: {
       canonical: url,
     },
+
     robots: noindex
       ? { index: false, follow: false }
       : {
@@ -60,6 +52,7 @@ export function buildMetadata({ title, description, path, image, keywords, noind
             "max-snippet": -1,
           },
         },
+
     openGraph: {
       type: "website",
       url,
@@ -77,6 +70,7 @@ export function buildMetadata({ title, description, path, image, keywords, noind
         },
       ],
     },
+
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
@@ -86,55 +80,90 @@ export function buildMetadata({ title, description, path, image, keywords, noind
   };
 }
 
+/**
+ * Main business identity.
+ * The same @id is referenced by website and service schemas.
+ */
 export function organizationJsonLd() {
+  const sameAs = sameAsLinks();
+
   return {
     "@context": "https://schema.org",
     "@type": ["Organization", "EntertainmentBusiness"],
+
     "@id": `${SITE.url}/#organization`,
+
     name: SITE.name,
     alternateName: SITE.alternateNames,
-    legalName: "MASH VENTURES",
+    legalName: SITE.name,
+
     telephone: "+91 90034 90627",
+    email: SITE.email,
     url: SITE.url,
+
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/mash-logo-transparent.png"),
       width: 962,
       height: 302,
     },
+
     image: absoluteUrl("/mash-ventures-banner.jpg"),
+
     slogan: `${SITE.taglinePrimary} ${SITE.taglineSecondary}`,
+
     description: SITE.description,
+
     address: {
       "@type": "PostalAddress",
-      streetAddress: "No. 2/147, Gangai Amman Kovil Street, J J Nagar, Alathur",
-      addressCountry: "IN",
+      streetAddress:
+        "No. 2/147, Gangai Amman Kovil Street, near Indian Petrol Bunk, J J Nagar",
+      addressLocality: SITE.locality,
       addressRegion: SITE.region,
-      addressLocality: SITE.city,
       postalCode: SITE.postalCode,
+      addressCountry: SITE.country,
     },
+
     hasMap: SITE.mapsUrl,
-    email: SITE.email,
+
     areaServed: [
-      { "@type": "City", name: "Chennai" },
-      { "@type": "City", name: "Kanchipuram" },
-      { "@type": "AdministrativeArea", name: "Tamil Nadu" },
-      { "@type": "Country", name: "India" },
+      {
+        "@type": "City",
+        name: "Chennai",
+      },
+      {
+        "@type": "City",
+        name: "Kanchipuram",
+      },
+      {
+        "@type": "AdministrativeArea",
+        name: "Tamil Nadu",
+      },
+      {
+        "@type": "Country",
+        name: "India",
+      },
     ],
+
     knowsAbout: [
+      "Robotic character appearances",
+      "Robot entertainment for events",
       "Corporate event entertainment",
-      "Robot characters for events",
-      "Robotic character appearances in Chennai",
       "Brand activations",
-      "Mall activations",
-      "Wedding entertainment",
+      "Shopping mall experiences",
+      "Wedding and celebration entertainment",
+      "College fests and exhibitions",
+      "QR registration solutions",
+      "EDM designing for event registrations",
     ],
-    ...(sameAsLinks().length ? { sameAs: sameAsLinks() } : {}),
+
+    ...(sameAs.length ? { sameAs } : {}),
+
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "sales",
-        url: `${SITE.url}/contact`,
+        url: absoluteUrl("/contact"),
         areaServed: "IN",
         availableLanguage: ["English", "Tamil", "Hindi"],
       },
@@ -142,24 +171,34 @@ export function organizationJsonLd() {
   };
 }
 
+/** Main website identity linked to the organization. */
 export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+
     "@id": `${SITE.url}/#website`,
+
     url: SITE.url,
     name: SITE.name,
     alternateName: SITE.alternateNames,
     description: SITE.description,
     inLanguage: "en-IN",
-    publisher: { "@id": `${SITE.url}/#organization` },
+
+    publisher: {
+      "@id": `${SITE.url}/#organization`,
+    },
   };
 }
 
-export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
+/** Breadcrumb navigation structured data. */
+export function breadcrumbJsonLd(
+  items: { name: string; path: string }[]
+) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
@@ -169,36 +208,62 @@ export function breadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function serviceJsonLd(opts: { name: string; description: string; path: string; serviceType: string }) {
+/** Individual service structured data. */
+export function serviceJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  serviceType: string;
+}) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
+
     name: opts.name,
     description: opts.description,
     serviceType: opts.serviceType,
     url: absoluteUrl(opts.path),
-    provider: { "@id": `${SITE.url}/#organization` },
-    areaServed: { "@type": "Country", name: "India" },
+
+    provider: {
+      "@id": `${SITE.url}/#organization`,
+    },
+
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
   };
 }
 
+/** FAQ structured data. */
 export function faqJsonLd(faqs: { q: string; a: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
     })),
   };
 }
 
-export function itemListJsonLd(name: string, items: { name: string; path: string }[]) {
+/** Collection structured data. */
+export function itemListJsonLd(
+  name: string,
+  items: { name: string; path: string }[]
+) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
+
     name,
+
     itemListElement: items.map((item, i) => ({
       "@type": "ListItem",
       position: i + 1,
