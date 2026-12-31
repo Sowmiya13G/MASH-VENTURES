@@ -1,12 +1,9 @@
-
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
 export default function robots(): MetadataRoute.Robots {
   const vercelEnv = process.env.VERCEL_ENV;
 
-  // Protect preview deployments from search indexing.
-  // For non-Vercel deployments, fall back to NODE_ENV.
   const isProduction =
     vercelEnv !== undefined
       ? vercelEnv === "production"
@@ -22,16 +19,27 @@ export default function robots(): MetadataRoute.Robots {
   }
 
   return {
-    rules: {
-      userAgent: "*",
-      allow: "/",
-      disallow: [
-        "/api/",
-        "/admin/",
-      ],
-    },
+    rules: [
+      // Google, Bing and other search engines
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: ["/api/", "/admin/"],
+      },
+
+      // Preserve your existing Gemini grounding and training restriction
+      {
+        userAgent: "Google-Extended",
+        disallow: "/",
+      },
+
+      // AI training opt-out signal
+      {
+        userAgent: "__usage_ai-training",
+        disallow: "/",
+      },
+    ],
 
     sitemap: `${SITE.url.replace(/\/+$/, "")}/sitemap.xml`,
   };
 }
-
