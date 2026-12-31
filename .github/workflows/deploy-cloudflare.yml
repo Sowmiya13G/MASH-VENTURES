@@ -1,3 +1,4 @@
+
 name: Deploy to Cloudflare Workers
 
 on:
@@ -47,3 +48,6 @@ jobs:
           NEXT_PUBLIC_PHONE: ${{ secrets.NEXT_PUBLIC_PHONE || '+919003490627' }}
           NEXT_PUBLIC_WHATSAPP: ${{ secrets.NEXT_PUBLIC_WHATSAPP || '919003490627' }}
         run: npm run deploy
+
+      - name: Submit URLs to IndexNow
+        run: node scripts/submit-indexnow.mjs
